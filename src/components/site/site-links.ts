@@ -1,6 +1,5 @@
 import type { TFunction } from "i18next"
 import { gaEventAttributes, type GaCategory } from "@hagicode/hagilight-core/analytics-events"
-import type { AppLocale } from "@/i18n/locales"
 
 export type SiteLinkId = string
 
@@ -24,8 +23,6 @@ type SiteLinkDefinition = Omit<SiteLink, "label" | "ariaLabel"> & {
   labelKey: string
   ariaLabelKey: string
 }
-
-type SiteLocale = AppLocale
 
 const NEW_TAB_TARGET = "_blank" as const
 const FIRST_PARTY_REL = "noopener" as const

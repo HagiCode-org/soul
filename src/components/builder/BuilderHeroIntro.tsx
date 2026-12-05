@@ -24,8 +24,7 @@ export function BuilderHeroIntro({ mainCount, ruleCount, ready, remoteMessage }:
       <div
         className="relative overflow-hidden rounded-[28px] border px-5 py-6 text-white sm:px-7 sm:py-8"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(16,17,17,0.98) 0%, rgba(7,8,10,1) 100%), repeating-linear-gradient(126deg, rgba(255,99,99,0.14) 0 14px, transparent 14px 34px)",
+          background: "linear-gradient(180deg, rgba(16,17,17,0.98) 0%, rgba(7,8,10,1) 100%), repeating-linear-gradient(126deg, rgba(255,99,99,0.14) 0 14px, transparent 14px 34px)",
           borderColor: "rgba(255,255,255,0.1)",
           boxShadow: "var(--floating-shadow)",
         }}
@@ -71,12 +70,7 @@ export function BuilderHeroIntro({ mainCount, ruleCount, ready, remoteMessage }:
               </a>
             </Button>
             <Button asChild variant="outline" className="border-white/12 text-white">
-              <a
-                href="https://docs.hagicode.com/"
-                target="_blank"
-                rel="noreferrer noopener"
-                {...gaEventAttributes({ category: "navigation", label: "docs", location: "soul_hero" })}
-              >
+              <a href="https://docs.hagicode.com/" target="_blank" rel="noreferrer noopener" {...gaEventAttributes({ category: "navigation", label: "docs", location: "soul_hero" })}>
                 {t("home.hero.secondaryAction")}
               </a>
             </Button>
@@ -146,9 +140,7 @@ export function BuilderHeroIntro({ mainCount, ruleCount, ready, remoteMessage }:
                 {ready ? t("home.hero.state.ready") : t("home.hero.state.draft")}
               </Badge>
             </div>
-            <div className="rounded-[18px] border border-border bg-[color:var(--surface-void)] px-4 py-4 text-sm leading-6 text-muted-foreground shadow-[var(--ring-shadow)]">
-              {remoteStatus}
-            </div>
+            <div className="rounded-[18px] border border-border bg-[color:var(--surface-void)] px-4 py-4 text-sm leading-6 text-muted-foreground shadow-[var(--ring-shadow)]">{remoteStatus}</div>
           </div>
         </div>
       </div>

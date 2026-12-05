@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { HomePage } from "@/pages/HomePage"
 import { ALL_CATEGORY_ID } from "@/i18n/locales"

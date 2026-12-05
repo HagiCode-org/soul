@@ -1,12 +1,6 @@
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, vi } from "vite-plus/test"
 
-import {
-  buildFallbackInspirationFragments,
-  createLocalMaterials,
-  loadBuilderMaterials,
-  normalizeReferenceSnapshot,
-  resolveLocalizedFragment,
-} from "@/lib/builder/material-repository"
+import { buildFallbackInspirationFragments, createLocalMaterials, loadBuilderMaterials, normalizeReferenceSnapshot, resolveLocalizedFragment } from "@/lib/builder/material-repository"
 
 describe("material repository", () => {
   it("normalizes reference snapshot into grouped fragments", () => {

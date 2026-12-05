@@ -2,15 +2,7 @@ import type { AppLocale } from "@/i18n/locales"
 import { SUPPORTED_LOCALES, normalizeLocale } from "@/i18n/locales"
 import { referenceCatalogSnapshot } from "@/data/reference-materials.generated"
 import { mainCatalogEnTranslations, orthogonalCatalogEnTranslations } from "@/data/reference-material-translations"
-import type {
-  BuilderMaterials,
-  LocalizedFragmentContent,
-  MarketplaceItemDto,
-  ReferenceCatalogSnapshot,
-  ReferenceMainCatalog,
-  ReferenceOrthogonalCatalog,
-  SoulFragment,
-} from "@/lib/builder/types"
+import type { BuilderMaterials, LocalizedFragmentContent, MarketplaceItemDto, ReferenceCatalogSnapshot, ReferenceMainCatalog, ReferenceOrthogonalCatalog, SoulFragment } from "@/lib/builder/types"
 
 const keywordSplitRegex = /[，、；。,.:\s]+/
 const featuredFallbackPairs = [
@@ -105,9 +97,7 @@ function createLocalizedRecord(content?: LocalizedFragmentContent) {
     return undefined
   }
 
-  const localizedEntries = SUPPORTED_LOCALES
-    .filter((locale) => !locale.startsWith("zh"))
-    .map((locale) => [locale, content] as const)
+  const localizedEntries = SUPPORTED_LOCALES.filter((locale) => !locale.startsWith("zh")).map((locale) => [locale, content] as const)
 
   return Object.fromEntries(localizedEntries) satisfies SoulFragment["localized"]
 }
@@ -281,29 +271,19 @@ export function normalizeMarketplaceItem(item: MarketplaceItemDto): SoulFragment
     group: "published-soul",
     title: item.displayName.trim(),
     summary: item.summary?.trim() || `${mainName} × ${ruleName}`,
-    content: [
-      `官方灵感卡：${item.displayName.trim()}`,
-      item.summary?.trim() || `${mainName} × ${ruleName}`,
-      `基础角色：${mainName}`,
-      `表达规则：${ruleName}`,
-    ].join("\n"),
+    content: [`官方灵感卡：${item.displayName.trim()}`, item.summary?.trim() || `${mainName} × ${ruleName}`, `基础角色：${mainName}`, `表达规则：${ruleName}`].join("\n"),
     keywords: item.keywords,
-    localized: {
-      ...Object.fromEntries(
-        SUPPORTED_LOCALES
-          .filter((locale) => !locale.startsWith("zh"))
-          .map((locale) => [locale, {
-            title: item.displayName.trim(),
-            summary: `${mainNameEnglish} x ${ruleNameEnglish}`,
-            content: [
-              `Official inspiration card: ${item.displayName.trim()}`,
-              `Base role: ${mainNameEnglish}`,
-              `Expression: ${ruleNameEnglish}`,
-            ].join("\n"),
-            keywords: buildLocalizedKeywords(item.displayName.trim(), mainNameEnglish, ruleNameEnglish, ...(item.keywords ?? [])),
-          }]),
-      ),
-    },
+    localized: Object.fromEntries(
+      SUPPORTED_LOCALES.filter((locale) => !locale.startsWith("zh")).map((locale) => [
+        locale,
+        {
+          title: item.displayName.trim(),
+          summary: `${mainNameEnglish} x ${ruleNameEnglish}`,
+          content: [`Official inspiration card: ${item.displayName.trim()}`, `Base role: ${mainNameEnglish}`, `Expression: ${ruleNameEnglish}`].join("\n"),
+          keywords: buildLocalizedKeywords(item.displayName.trim(), mainNameEnglish, ruleNameEnglish, ...(item.keywords ?? [])),
+        },
+      ]),
+    ),
     sourceRef: {
       kind: "marketplace-api",
       label: "官方灵感卡",
@@ -322,12 +302,15 @@ export function normalizeMarketplaceItem(item: MarketplaceItemDto): SoulFragment
 export function resolveLocalizedFragment(fragment: SoulFragment, locale: string | AppLocale) {
   const normalizedLocale = normalizeLocale(locale)
   const fallbackLocale = normalizedLocale.startsWith("zh") ? "zh-CN" : "en-US"
-  return fragment.localized?.[normalizedLocale] ?? fragment.localized?.[fallbackLocale] ?? {
-    title: fragment.title,
-    summary: fragment.summary,
-    content: fragment.content,
-    keywords: fragment.keywords,
-  }
+  return (
+    fragment.localized?.[normalizedLocale] ??
+    fragment.localized?.[fallbackLocale] ?? {
+      title: fragment.title,
+      summary: fragment.summary,
+      content: fragment.content,
+      keywords: fragment.keywords,
+    }
+  )
 }
 
 export function resolveLocalizedSoulFragment(fragment: SoulFragment, locale: string | AppLocale): SoulFragment {
@@ -410,7 +393,7 @@ export async function loadBuilderMaterials(
     fetcher?: typeof fetch
     baseUrl?: string
     snapshot?: ReferenceCatalogSnapshot
-  } = {}
+  } = {},
 ): Promise<BuilderMaterials> {
   const snapshot = options.snapshot ?? referenceCatalogSnapshot
   const localMaterials = createLocalMaterials(snapshot)

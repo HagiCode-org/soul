@@ -1,14 +1,7 @@
 import i18n from "i18next"
 import { initReactI18next } from "react-i18next"
 
-import {
-  DEFAULT_LOCALE,
-  detectClientLocale,
-  isSupportedLocale,
-  persistLocale,
-  resolveInitialLocale,
-  type AppLocale,
-} from "@/i18n/locales"
+import { DEFAULT_LOCALE, detectClientLocale, isSupportedLocale, persistLocale, resolveInitialLocale, type AppLocale } from "@/i18n/locales"
 import { deDEResources } from "@/i18n/resources/de-DE"
 import { enUSResources } from "@/i18n/resources/en-US"
 import { esESResources } from "@/i18n/resources/es-ES"
@@ -121,9 +114,7 @@ function updateDocumentHead(locale: AppLocale) {
   ]
 
   for (const [attr, key, content] of updates) {
-    const selector = attr === "name"
-      ? `meta[name="${key}"]`
-      : `meta[property="${key}"]`
+    const selector = attr === "name" ? `meta[name="${key}"]` : `meta[property="${key}"]`
     document.querySelector(selector)?.setAttribute("content", content)
   }
 }

@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { useTranslation } from "react-i18next"
 
 import { changeLocale } from "@/i18n/config"
@@ -188,23 +188,23 @@ describe("useSoulBuilder PostHog events", () => {
   }
 
   async function arrange({ main, rule, inspiration }: { main: "selected" | "typed"; rule: "selected" | "typed"; inspiration: boolean }) {
-    act(() => builder().clearSelectedInspiration())
-    act(() => builder().clearMainFragment())
-    act(() => builder().clearRuleFragment())
+    void act(() => builder().clearSelectedInspiration())
+    void act(() => builder().clearMainFragment())
+    void act(() => builder().clearRuleFragment())
     if (inspiration) {
-      act(() => builder().selectInspirationFragment(inspirationId()))
-      act(() => builder().clearMainFragment())
-      act(() => builder().clearRuleFragment())
+      void act(() => builder().selectInspirationFragment(inspirationId()))
+      void act(() => builder().clearMainFragment())
+      void act(() => builder().clearRuleFragment())
     }
     if (main === "selected") {
-      act(() => builder().selectMainFragment(mainId()))
+      void act(() => builder().selectMainFragment(mainId()))
     } else {
-      act(() => builder().updateMainSlotText("typed main text"))
+      void act(() => builder().updateMainSlotText("typed main text"))
     }
     if (rule === "selected") {
-      act(() => builder().selectRuleFragment(ruleId()))
+      void act(() => builder().selectRuleFragment(ruleId()))
     } else {
-      act(() => builder().updateRuleSlotText("typed rule text"))
+      void act(() => builder().updateRuleSlotText("typed rule text"))
     }
   }
 
@@ -214,24 +214,28 @@ describe("useSoulBuilder PostHog events", () => {
     })
   }
 
-  const combinations = [true, false].flatMap((main) =>
-    [true, false].flatMap((rule) => [true, false].map((inspiration) => ({ main, rule, inspiration })))
-  )
+  const combinations = [true, false].flatMap((main) => [true, false].flatMap((rule) => [true, false].map((inspiration) => ({ main, rule, inspiration }))))
 
-  it.each(combinations)(
-    "sends exactly the four booleans for main_selected=$main rule_selected=$rule inspiration_selected=$inspiration",
-    async ({ main, rule, inspiration }) => {
-      await arrange({ main: main ? "selected" : "typed", rule: rule ? "selected" : "typed", inspiration })
-      expect(builder().canCompose).toBe(true)
-      capture.mockClear()
+  it.each(combinations)("sends exactly the four booleans for main_selected=$main rule_selected=$rule inspiration_selected=$inspiration", async ({ main, rule, inspiration }) => {
+    await arrange({
+      main: main ? "selected" : "typed",
+      rule: rule ? "selected" : "typed",
+      inspiration,
+    })
+    expect(builder().canCompose).toBe(true)
+    capture.mockClear()
 
-      await copy()
+    await copy()
 
-      expect(siteEvents(capture, "soul_preview_copied")).toEqual([
-        { can_compose: true, main_selected: main, rule_selected: rule, inspiration_selected: inspiration },
-      ])
-    }
-  )
+    expect(siteEvents(capture, "soul_preview_copied")).toEqual([
+      {
+        can_compose: true,
+        main_selected: main,
+        rule_selected: rule,
+        inspiration_selected: inspiration,
+      },
+    ])
+  })
 
   it("sends nothing when the clipboard write is rejected", async () => {
     await arrange({ main: "selected", rule: "selected", inspiration: false })
@@ -239,7 +243,9 @@ describe("useSoulBuilder PostHog events", () => {
     writeText.mockRejectedValueOnce(new Error("permission denied"))
 
     await act(async () => {
-      await builder().copyPreviewText().catch(() => undefined)
+      await builder()
+        .copyPreviewText()
+        .catch(() => undefined)
     })
 
     expect(siteEvents(capture, "soul_preview_copied")).toEqual([])
@@ -247,7 +253,7 @@ describe("useSoulBuilder PostHog events", () => {
 
   it("sends nothing when the preview is incomplete", async () => {
     await arrange({ main: "selected", rule: "typed", inspiration: false })
-    act(() => builder().updateRuleSlotText(""))
+    void act(() => builder().updateRuleSlotText(""))
     capture.mockClear()
 
     await copy()
@@ -258,16 +264,21 @@ describe("useSoulBuilder PostHog events", () => {
 
   it("keeps the payload to the four booleans when custom prompt and slot text are set", async () => {
     await arrange({ main: "selected", rule: "selected", inspiration: false })
-    act(() => builder().updateCustomPrompt("private custom prompt"))
-    act(() => builder().updateMainSlotText("private main slot text"))
-    act(() => builder().updateRuleSlotText("private rule slot text"))
+    void act(() => builder().updateCustomPrompt("private custom prompt"))
+    void act(() => builder().updateMainSlotText("private main slot text"))
+    void act(() => builder().updateRuleSlotText("private rule slot text"))
     capture.mockClear()
 
     await copy()
 
     const events = capture.mock.calls.filter(([name]) => name === "soul_preview_copied")
     expect(events).toHaveLength(1)
-    expect(events[0]?.[1]).toEqual({ can_compose: true, main_selected: true, rule_selected: true, inspiration_selected: false })
+    expect(events[0]?.[1]).toEqual({
+      can_compose: true,
+      main_selected: true,
+      rule_selected: true,
+      inspiration_selected: false,
+    })
     expect(JSON.stringify(events[0])).not.toMatch(/private/)
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("private custom prompt"))
   })
@@ -283,42 +294,42 @@ describe("useSoulBuilder PostHog events", () => {
   })
 
   it("sends soul_fragment_selected with slot main when a main fragment is selected", async () => {
-    act(() => builder().selectMainFragment(mainId()))
+    void act(() => builder().selectMainFragment(mainId()))
 
     expect(siteEvents(capture, "soul_fragment_selected")).toEqual([{ slot: "main", fragment_id: mainId() }])
   })
 
   it("sends soul_fragment_selected with slot rule when a rule fragment is selected", async () => {
-    act(() => builder().selectRuleFragment(ruleId()))
+    void act(() => builder().selectRuleFragment(ruleId()))
 
     expect(siteEvents(capture, "soul_fragment_selected")).toEqual([{ slot: "rule", fragment_id: ruleId() }])
   })
 
   it("sends soul_fragment_selected with slot inspiration when an inspiration fragment is selected", async () => {
-    act(() => builder().selectInspirationFragment(inspirationId()))
+    void act(() => builder().selectInspirationFragment(inspirationId()))
 
     expect(siteEvents(capture, "soul_fragment_selected")).toEqual([{ slot: "inspiration", fragment_id: inspirationId() }])
   })
 
   it("does not send again when the same fragment is re-selected", async () => {
-    act(() => builder().selectMainFragment(mainId()))
-    act(() => builder().selectMainFragment(mainId()))
-    act(() => builder().selectRuleFragment(ruleId()))
-    act(() => builder().selectRuleFragment(ruleId()))
-    act(() => builder().selectInspirationFragment(inspirationId()))
-    act(() => builder().selectInspirationFragment(inspirationId()))
+    void act(() => builder().selectMainFragment(mainId()))
+    void act(() => builder().selectMainFragment(mainId()))
+    void act(() => builder().selectRuleFragment(ruleId()))
+    void act(() => builder().selectRuleFragment(ruleId()))
+    void act(() => builder().selectInspirationFragment(inspirationId()))
+    void act(() => builder().selectInspirationFragment(inspirationId()))
 
     expect(siteEvents(capture, "soul_fragment_selected")).toHaveLength(3)
   })
 
   it("does not send when a slot is cleared or typed into", async () => {
-    act(() => builder().selectMainFragment(mainId()))
+    void act(() => builder().selectMainFragment(mainId()))
     capture.mockClear()
 
-    act(() => builder().clearMainFragment())
-    act(() => builder().updateMainSlotText("typed main text"))
-    act(() => builder().updateRuleSlotText("typed rule text"))
-    act(() => builder().clearRuleFragment())
+    void act(() => builder().clearMainFragment())
+    void act(() => builder().updateMainSlotText("typed main text"))
+    void act(() => builder().updateRuleSlotText("typed rule text"))
+    void act(() => builder().clearRuleFragment())
 
     expect(siteEvents(capture, "soul_fragment_selected")).toEqual([])
   })

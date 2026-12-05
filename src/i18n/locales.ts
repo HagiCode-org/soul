@@ -26,10 +26,10 @@ export type CategoryTranslationKey =
   | "builder.categories.contrastAndScene"
 
 export const CATEGORY_TRANSLATION_KEYS: Record<string, CategoryTranslationKey> = {
-  "治愈陪伴向": "builder.categories.healingCompanion",
-  "个性人设向": "builder.categories.characterPersona",
-  "职业身份向": "builder.categories.professionalIdentity",
-  "圈层文化向": "builder.categories.communityCulture",
+  治愈陪伴向: "builder.categories.healingCompanion",
+  个性人设向: "builder.categories.characterPersona",
+  职业身份向: "builder.categories.professionalIdentity",
+  圈层文化向: "builder.categories.communityCulture",
   "反差&场景专属向": "builder.categories.contrastAndScene",
 }
 

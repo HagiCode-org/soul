@@ -12,20 +12,10 @@ type HomeEditorShellProps = {
   onSlotToggle: (slotId: HomeEditorSlotId) => void
 }
 
-export function HomeEditorShell({
-  hero,
-  workbench,
-  slots,
-  activeSlot,
-  recommendedSlot,
-  onSlotToggle,
-}: HomeEditorShellProps) {
+export function HomeEditorShell({ hero, workbench, slots, activeSlot, recommendedSlot, onSlotToggle }: HomeEditorShellProps) {
   const leftSlots = slots.filter((slot) => slot.side === "left")
   const rightSlots = slots.filter((slot) => slot.side === "right")
-  const shellColumnsClass =
-    rightSlots.length > 0
-      ? "xl:grid-cols-[minmax(230px,0.24fr)_minmax(0,1fr)_minmax(230px,0.24fr)]"
-      : "xl:grid-cols-[minmax(230px,0.24fr)_minmax(0,1fr)]"
+  const shellColumnsClass = rightSlots.length > 0 ? "xl:grid-cols-[minmax(230px,0.24fr)_minmax(0,1fr)_minmax(230px,0.24fr)]" : "xl:grid-cols-[minmax(230px,0.24fr)_minmax(0,1fr)]"
 
   return (
     <section className="relative space-y-6 lg:space-y-8">
@@ -33,13 +23,7 @@ export function HomeEditorShell({
 
       <div className={`grid gap-5 xl:items-start xl:gap-7 ${shellColumnsClass}`}>
         <div className="order-2 min-w-0 xl:order-1 xl:sticky xl:top-6">
-          <HomeSlotRail
-            side="left"
-            slots={leftSlots}
-            activeSlot={activeSlot}
-            recommendedSlot={recommendedSlot}
-            onToggleSlot={onSlotToggle}
-          />
+          <HomeSlotRail side="left" slots={leftSlots} activeSlot={activeSlot} recommendedSlot={recommendedSlot} onToggleSlot={onSlotToggle} />
         </div>
 
         <div id="home-workbench" className="order-1 min-w-0 xl:order-2">
@@ -48,13 +32,7 @@ export function HomeEditorShell({
 
         {rightSlots.length > 0 ? (
           <div className="order-3 min-w-0 xl:order-3 xl:sticky xl:top-6">
-            <HomeSlotRail
-              side="right"
-              slots={rightSlots}
-              activeSlot={activeSlot}
-              recommendedSlot={recommendedSlot}
-              onToggleSlot={onSlotToggle}
-            />
+            <HomeSlotRail side="right" slots={rightSlots} activeSlot={activeSlot} recommendedSlot={recommendedSlot} onToggleSlot={onSlotToggle} />
           </div>
         ) : null}
       </div>

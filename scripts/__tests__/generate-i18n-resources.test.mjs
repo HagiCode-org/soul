@@ -2,28 +2,15 @@ import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { dump } from "js-yaml"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vite-plus/test"
 import { generateI18nResources, verifyGeneratedI18nResources } from "../generate-i18n-resources.mjs"
 
-const expectedLocales = [
-  "en-US",
-  "zh-CN",
-  "zh-Hant",
-  "ja-JP",
-  "ko-KR",
-  "de-DE",
-  "fr-FR",
-  "es-ES",
-  "pt-BR",
-  "ru-RU",
-]
+const expectedLocales = ["en-US", "zh-CN", "zh-Hant", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES", "pt-BR", "ru-RU"]
 const expectedGeneratedFiles = expectedLocales.map((locale) => `${locale}.ts`).sort((left, right) => left.localeCompare(right))
 const temporaryDirectories = []
 
 afterEach(async () => {
-  await Promise.all(
-    temporaryDirectories.splice(0).map((directoryPath) => fs.rm(directoryPath, { recursive: true, force: true })),
-  )
+  await Promise.all(temporaryDirectories.splice(0).map((directoryPath) => fs.rm(directoryPath, { recursive: true, force: true })))
 })
 
 async function createFixture(overrides = {}) {
@@ -42,7 +29,7 @@ async function createFixture(overrides = {}) {
     builder: {
       preview: {
         feedbackSummary: "{{filled}} of 3 slots are filled.",
-        inspirationImported: "Imported the inspiration card \"{{title}}\".",
+        inspirationImported: 'Imported the inspiration card "{{title}}".',
       },
     },
   }
@@ -104,15 +91,9 @@ describe("Soul i18n resource generation", () => {
 
     await generateI18nResources(fixture)
 
-    await expect(fs.readdir(fixture.generatedRoot).then((files) => files.sort((left, right) => left.localeCompare(right)))).resolves.toEqual(
-      expectedGeneratedFiles,
-    )
-    await expect(fs.readFile(path.join(fixture.generatedRoot, "en-US.ts"), "utf8")).resolves.toContain(
-      "export const enUSResources = {",
-    )
-    await expect(fs.readFile(path.join(fixture.generatedRoot, "zh-CN.ts"), "utf8")).resolves.toContain(
-      "export const zhCNResources = {",
-    )
+    await expect(fs.readdir(fixture.generatedRoot).then((files) => files.sort((left, right) => left.localeCompare(right)))).resolves.toEqual(expectedGeneratedFiles)
+    await expect(fs.readFile(path.join(fixture.generatedRoot, "en-US.ts"), "utf8")).resolves.toContain("export const enUSResources = {")
+    await expect(fs.readFile(path.join(fixture.generatedRoot, "zh-CN.ts"), "utf8")).resolves.toContain("export const zhCNResources = {")
     await expect(verifyGeneratedI18nResources(fixture)).resolves.toMatchObject({
       localeCount: expectedLocales.length,
       namespaceCount: 1,
@@ -125,9 +106,7 @@ describe("Soul i18n resource generation", () => {
     await generateI18nResources(fixture)
     await fs.writeFile(path.join(fixture.generatedRoot, "zh-CN.ts"), "stale", "utf8")
 
-    await expect(verifyGeneratedI18nResources(fixture)).rejects.toThrow(
-      /src\/i18n\/resources|zh-CN\.ts is stale; rerun pnpm run i18n:generate/,
-    )
+    await expect(verifyGeneratedI18nResources(fixture)).rejects.toThrow(/src\/i18n\/resources|zh-CN\.ts is stale; rerun pnpm run i18n:generate/)
   })
 
   it("fails when an expected namespace file is missing", async () => {
@@ -139,8 +118,6 @@ describe("Soul i18n resource generation", () => {
   it("fails when interpolation placeholders drift from the base locale", async () => {
     const fixture = await createFixture({ placeholderMismatchLocale: "fr-FR" })
 
-    await expect(generateI18nResources(fixture)).rejects.toThrow(
-      /fr-FR\/translation\.yml placeholder mismatch at builder\.preview\.feedbackSummary/,
-    )
+    await expect(generateI18nResources(fixture)).rejects.toThrow(/fr-FR\/translation\.yml placeholder mismatch at builder\.preview\.feedbackSummary/)
   })
 })

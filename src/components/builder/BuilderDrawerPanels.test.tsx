@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { MaterialLibraryPanel } from "@/components/builder/MaterialLibraryPanel"
 import { ALL_CATEGORY_ID } from "@/i18n/locales"
@@ -41,7 +41,7 @@ describe("builder drawer panels", () => {
         onReload={vi.fn()}
         layout="drawer"
         visibleSections={["main"]}
-      />
+      />,
     )
 
     expect(screen.getByPlaceholderText("Search base roles")).toBeInTheDocument()
@@ -79,7 +79,7 @@ describe("builder drawer panels", () => {
         onReload={vi.fn()}
         layout="drawer"
         visibleSections={["rules"]}
-      />
+      />,
     )
 
     expect(screen.getByPlaceholderText("Search expression rules")).toBeInTheDocument()

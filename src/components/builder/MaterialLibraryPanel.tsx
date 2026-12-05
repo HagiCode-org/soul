@@ -35,17 +35,7 @@ type MaterialLibraryPanelProps = {
   visibleSections?: MaterialLibrarySection[]
 }
 
-function OptionCard({
-  fragment,
-  selected,
-  onSelect,
-  compact,
-}: {
-  fragment: SoulFragment
-  selected: boolean
-  onSelect: () => void
-  compact: boolean
-}) {
+function OptionCard({ fragment, selected, onSelect, compact }: { fragment: SoulFragment; selected: boolean; onSelect: () => void; compact: boolean }) {
   const { t, i18n } = useTranslation()
   const localized = resolveLocalizedFragment(fragment, normalizeLocale(i18n.resolvedLanguage ?? i18n.language))
 
@@ -59,7 +49,7 @@ function OptionCard({
         compact ? "p-3.5" : "p-4",
         selected
           ? "border-white/12 bg-white/88 text-[#18191a] shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_18px_34px_-24px_rgba(0,0,0,0.38)]"
-          : "border-border bg-[color:var(--surface-inset)] text-foreground shadow-[var(--ring-shadow)] hover:-translate-y-px hover:opacity-80"
+          : "border-border bg-[color:var(--surface-inset)] text-foreground shadow-[var(--ring-shadow)] hover:-translate-y-px hover:opacity-80",
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -79,7 +69,7 @@ function OptionCard({
             key={keyword}
             className={cn(
               "font-mono-ui rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.2em]",
-              selected ? "border-black/10 text-[#18191a]/64" : "border-border text-muted-foreground"
+              selected ? "border-black/10 text-[#18191a]/64" : "border-border text-muted-foreground",
             )}
           >
             {keyword}
@@ -121,13 +111,7 @@ function SectionBlock({
       <div className="grid gap-3">
         {items.length > 0 ? (
           items.map((fragment) => (
-            <OptionCard
-              key={fragment.fragmentId}
-              fragment={fragment}
-              selected={selectedId === fragment.fragmentId}
-              onSelect={() => onSelect(fragment.fragmentId)}
-              compact={compact}
-            />
+            <OptionCard key={fragment.fragmentId} fragment={fragment} selected={selectedId === fragment.fragmentId} onSelect={() => onSelect(fragment.fragmentId)} compact={compact} />
           ))
         ) : (
           <div className="rounded-[18px] border border-dashed bg-[color:var(--surface-void)] px-4 py-5 text-sm text-muted-foreground shadow-[var(--ring-shadow)]">
@@ -223,12 +207,7 @@ export function MaterialLibraryPanel({
           ) : null}
         </div>
         <div className="grid gap-3">
-          <Input
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder={panelMeta.placeholder}
-            aria-label={t("builder.materialLibrary.searchAriaLabel")}
-          />
+          <Input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={panelMeta.placeholder} aria-label={t("builder.materialLibrary.searchAriaLabel")} />
           {showCategoryFilter ? (
             <div className="flex flex-wrap gap-2">
               <span className="site-status-pill text-xs text-muted-foreground">
@@ -236,13 +215,7 @@ export function MaterialLibraryPanel({
                 {t("builder.materialLibrary.mainCategoryLabel")}
               </span>
               {categories.map((category) => (
-                <Button
-                  key={category}
-                  type="button"
-                  size="sm"
-                  variant={selectedCategory === category ? "default" : "ghost"}
-                  onClick={() => onCategoryChange(category)}
-                >
+                <Button key={category} type="button" size="sm" variant={selectedCategory === category ? "default" : "ghost"} onClick={() => onCategoryChange(category)}>
                   {translateCategory(t, category)}
                 </Button>
               ))}
@@ -255,13 +228,9 @@ export function MaterialLibraryPanel({
               <p className="tracking-[0.01em] text-foreground" style={{ fontVariationSettings: '"wght" 540' }}>
                 {t("builder.materialLibrary.sections.remoteSourceTitle")}
               </p>
-              <p className="mt-1 text-muted-foreground">
-                {translateMessage(t, remoteMessage) ?? t("builder.materialLibrary.remote.loadingInitial")}
-              </p>
+              <p className="mt-1 text-muted-foreground">{translateMessage(t, remoteMessage) ?? t("builder.materialLibrary.remote.loadingInitial")}</p>
             </div>
-            <Badge variant={remoteState === "ready" ? "default" : "outline"}>
-              {t(`builder.materialLibrary.remote.state.${remoteState}`)}
-            </Badge>
+            <Badge variant={remoteState === "ready" ? "default" : "outline"}>{t(`builder.materialLibrary.remote.state.${remoteState}`)}</Badge>
           </div>
         ) : null}
       </CardHeader>
@@ -315,7 +284,7 @@ export function MaterialLibraryPanel({
                         "w-full rounded-[18px] border p-4 text-left transition",
                         selected
                           ? "border-white/12 bg-white/88 text-[#18191a] shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_18px_34px_-24px_rgba(0,0,0,0.38)]"
-                          : "border-border bg-[color:var(--surface-inset)] text-foreground shadow-[var(--ring-shadow)] hover:-translate-y-px hover:opacity-80"
+                          : "border-border bg-[color:var(--surface-inset)] text-foreground shadow-[var(--ring-shadow)] hover:-translate-y-px hover:opacity-80",
                       )}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -329,9 +298,7 @@ export function MaterialLibraryPanel({
                             </Badge>
                             {selected ? <Badge className="border-black/10 bg-black/5 text-[#18191a]">{t("builder.materialLibrary.importedBadge")}</Badge> : null}
                           </div>
-                          <p className={cn("text-sm leading-6", selected ? "text-[#18191a]/72" : "text-muted-foreground")}>
-                            {fragment.summary}
-                          </p>
+                          <p className={cn("text-sm leading-6", selected ? "text-[#18191a]/72" : "text-muted-foreground")}>{fragment.summary}</p>
                         </div>
                         <div className={cn("inline-flex items-center gap-2 text-sm", selected ? "text-[#18191a]/62" : "text-muted-foreground")}>
                           <Sparkles size={14} />

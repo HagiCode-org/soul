@@ -18,7 +18,7 @@ type HomePageProps = {
 }
 
 export function HomePage({ theme, onToggleTheme }: HomePageProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const builder = useSoulBuilder()
 
   const defaultSlot = (!builder.rawDraft.selectedMainFragmentId ? "catalog" : "expression") satisfies HomeEditorSlotId

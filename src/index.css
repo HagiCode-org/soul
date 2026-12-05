@@ -32,43 +32,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-sans:
-    "Inter",
-    "SF Pro Text",
-    "Manrope Variable",
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    "Noto Sans CJK SC",
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+    "Inter", "SF Pro Text", "Manrope Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Segoe UI",
+    system-ui, sans-serif;
   --font-display:
-    "Inter",
-    "SF Pro Display",
-    "Manrope Variable",
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    "Noto Sans CJK SC",
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
-  --font-mono:
-    "Geist Mono",
-    "GeistMono",
-    "SF Mono",
-    "SFMono-Regular",
-    "JetBrains Mono",
-    "Fira Code",
-    "Cascadia Code",
-    ui-monospace,
-    monospace;
+    "Inter", "SF Pro Display", "Manrope Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Segoe UI",
+    system-ui, sans-serif;
+  --font-mono: "Geist Mono", "GeistMono", "SF Mono", "SFMono-Regular", "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
 }
 
 :root {
@@ -105,30 +74,17 @@
   --accent-yellow: #ffbc33;
   --hero-red-soft: rgba(255, 99, 99, 0.22);
   --hero-glow: rgba(215, 201, 175, 0.12);
-  --preview-shell-bg:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(237, 241, 245, 0.98) 100%);
+  --preview-shell-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(237, 241, 245, 0.98) 100%);
   --preview-shell-border: rgba(15, 23, 42, 0.12);
   --preview-shell-text: #12161c;
   --preview-shell-muted: rgba(18, 22, 28, 0.62);
   --preview-code-bg: rgba(255, 255, 255, 0.72);
   --preview-code-border: rgba(15, 23, 42, 0.1);
   --preview-code-text: rgba(18, 22, 28, 0.82);
-  --panel-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.65) inset,
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 30px 80px -45px rgba(15, 23, 42, 0.35);
-  --floating-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.72) inset,
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 28px 80px -42px rgba(15, 23, 42, 0.28);
-  --ring-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.84) inset;
-  --key-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.78) inset,
-    0 -1px 0 rgba(15, 23, 42, 0.08) inset,
-    0 14px 24px -18px rgba(15, 23, 42, 0.24);
+  --panel-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65) inset, 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 80px -45px rgba(15, 23, 42, 0.35);
+  --floating-shadow: 0 0 0 1px rgba(255, 255, 255, 0.72) inset, 0 0 0 1px rgba(15, 23, 42, 0.08), 0 28px 80px -42px rgba(15, 23, 42, 0.28);
+  --ring-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.84) inset;
+  --key-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.78) inset, 0 -1px 0 rgba(15, 23, 42, 0.08) inset, 0 14px 24px -18px rgba(15, 23, 42, 0.24);
 }
 
 .dark {
@@ -159,35 +115,18 @@
   --line-strong: rgba(255, 255, 255, 0.12);
   --hero-red-soft: rgba(255, 99, 99, 0.16);
   --hero-glow: rgba(215, 201, 175, 0.08);
-  --preview-shell-bg:
-    linear-gradient(180deg, rgba(16, 17, 17, 0.98) 0%, rgba(7, 8, 10, 1) 100%),
-    repeating-linear-gradient(126deg, rgba(255, 99, 99, 0.12) 0 14px, transparent 14px 34px);
+  --preview-shell-bg: linear-gradient(180deg, rgba(16, 17, 17, 0.98) 0%, rgba(7, 8, 10, 1) 100%), repeating-linear-gradient(126deg, rgba(255, 99, 99, 0.12) 0 14px, transparent 14px 34px);
   --preview-shell-border: rgba(255, 255, 255, 0.08);
   --preview-shell-text: #ffffff;
   --preview-shell-muted: rgba(255, 255, 255, 0.52);
   --preview-code-bg: rgba(0, 0, 0, 0.24);
   --preview-code-border: rgba(255, 255, 255, 0.1);
   --preview-code-text: rgba(255, 255, 255, 0.84);
-  --panel-shadow:
-    0 0 0 1px rgb(27, 28, 30),
-    0 0 0 1px rgb(7, 8, 10) inset,
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 44px 110px -58px rgba(0, 0, 0, 0.92);
-  --floating-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 0 24px rgba(255, 255, 255, 0.045),
-    0 40px 100px -62px rgba(0, 0, 0, 0.94);
-  --ring-shadow:
-    0 0 0 1px rgb(27, 28, 30),
-    0 0 0 1px rgb(7, 8, 10) inset,
-    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --panel-shadow: 0 0 0 1px rgb(27, 28, 30), 0 0 0 1px rgb(7, 8, 10) inset, 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 44px 110px -58px rgba(0, 0, 0, 0.92);
+  --floating-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 0 24px rgba(255, 255, 255, 0.045), 0 40px 100px -62px rgba(0, 0, 0, 0.94);
+  --ring-shadow: 0 0 0 1px rgb(27, 28, 30), 0 0 0 1px rgb(7, 8, 10) inset, 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   --key-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
-    0 1.5px 0.5px 2.5px rgba(0, 0, 0, 0.4),
-    0 14px 24px -18px rgba(0, 0, 0, 0.78);
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 -1px 0 rgba(0, 0, 0, 0.35) inset, 0 1.5px 0.5px 2.5px rgba(0, 0, 0, 0.4), 0 14px 24px -18px rgba(0, 0, 0, 0.78);
 }
 
 @layer base {
@@ -198,7 +137,11 @@
   html {
     @apply scroll-smooth;
     font-family: var(--font-sans);
-    font-feature-settings: "calt" 1, "kern" 1, "liga" 1, "ss03" 1;
+    font-feature-settings:
+      "calt" 1,
+      "kern" 1,
+      "liga" 1,
+      "ss03" 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -233,7 +176,13 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    font-feature-settings: "calt" 1, "kern" 1, "liga" 1, "ss02" 1, "ss03" 1, "ss08" 1;
+    font-feature-settings:
+      "calt" 1,
+      "kern" 1,
+      "liga" 1,
+      "ss02" 1,
+      "ss03" 1,
+      "ss08" 1;
   }
 
   .font-mono-ui {
@@ -269,20 +218,14 @@
   .site-shell::before {
     background:
       linear-gradient(120deg, transparent 0%, color-mix(in srgb, var(--accent-red) 5%, transparent) 38%, transparent 55%),
-      repeating-linear-gradient(
-        120deg,
-        transparent 0 22px,
-        color-mix(in srgb, var(--accent-red) 10%, transparent) 22px 24px,
-        transparent 24px 44px
-      );
+      repeating-linear-gradient(120deg, transparent 0 22px, color-mix(in srgb, var(--accent-red) 10%, transparent) 22px 24px, transparent 24px 44px);
     mask: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, transparent 46%);
     opacity: 0.75;
   }
 
   .site-shell::after {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--surface-void) 0%, transparent) 0%, var(--surface-void) 100%),
-      radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 54%);
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-void) 0%, transparent) 0%, var(--surface-void) 100%), radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 54%);
   }
 
   .site-shell-frame {
@@ -337,14 +280,14 @@
     border: 0;
     border-radius: 999px;
     background-color: transparent;
-    background-image:
-      linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
-      linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%), linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
     background-position:
       calc(100% - 1rem) calc(50% - 0.14rem),
       calc(100% - 0.7rem) calc(50% - 0.14rem);
     background-repeat: no-repeat;
-    background-size: 0.38rem 0.38rem, 0.38rem 0.38rem;
+    background-size:
+      0.38rem 0.38rem,
+      0.38rem 0.38rem;
     color: var(--foreground);
     color-scheme: light;
     cursor: pointer;
@@ -372,8 +315,7 @@
 
   .site-footer {
     @apply min-w-0 rounded-[20px] px-5 py-6 sm:px-6 lg:px-8;
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 88%, transparent) 0%, color-mix(in srgb, var(--surface-1) 100%, transparent) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 88%, transparent) 0%, color-mix(in srgb, var(--surface-1) 100%, transparent) 100%);
     color: var(--foreground);
     border: 1px solid var(--line-soft);
     box-shadow: var(--floating-shadow);
@@ -381,8 +323,7 @@
   }
 
   .dark .site-footer {
-    background:
-      linear-gradient(180deg, rgba(16, 17, 17, 0.96) 0%, rgba(10, 11, 12, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(16, 17, 17, 0.96) 0%, rgba(10, 11, 12, 0.98) 100%);
   }
 
   .site-footer-grid {

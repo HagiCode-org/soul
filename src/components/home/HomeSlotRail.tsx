@@ -34,9 +34,7 @@ export function HomeSlotRail({ side, slots, activeSlot, recommendedSlot, onToggl
       className="site-surface-strong w-full rounded-[20px] p-4"
     >
       <div className="mb-4 flex items-center justify-between gap-3 px-1">
-        <span className="site-section-kicker">
-          {side === "left" ? t("home.slotRail.inputsEyebrow") : t("home.slotRail.contextEyebrow")}
-        </span>
+        <span className="site-section-kicker">{side === "left" ? t("home.slotRail.inputsEyebrow") : t("home.slotRail.contextEyebrow")}</span>
         <span className="site-keycap">{slots.length}</span>
       </div>
 
@@ -59,16 +57,14 @@ export function HomeSlotRail({ side, slots, activeSlot, recommendedSlot, onToggl
                 isActive
                   ? "border-white/12 bg-white/88 text-[#18191a] shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_18px_34px_-24px_rgba(0,0,0,0.38)]"
                   : "border-border bg-[color:var(--surface-inset)] text-foreground shadow-[var(--ring-shadow)] hover:-translate-y-px hover:opacity-80",
-                isRecommended && !isActive && "border-dashed"
+                isRecommended && !isActive && "border-dashed",
               )}
             >
               <div className="flex items-start justify-between gap-3">
                 <div
                   className={cn(
                     "flex size-11 items-center justify-center rounded-[14px] border transition",
-                    isActive
-                      ? "border-black/10 bg-black/5 text-[#18191a]"
-                      : "border-border bg-secondary text-foreground group-hover:opacity-80"
+                    isActive ? "border-black/10 bg-black/5 text-[#18191a]" : "border-border bg-secondary text-foreground group-hover:opacity-80",
                   )}
                 >
                   <Icon size={18} />
@@ -78,7 +74,7 @@ export function HomeSlotRail({ side, slots, activeSlot, recommendedSlot, onToggl
                   <span
                     className={cn(
                       "font-mono-ui rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.2em]",
-                      isActive ? "border-black/10 text-[#18191a]/66" : "border-border text-muted-foreground"
+                      isActive ? "border-black/10 text-[#18191a]/66" : "border-border text-muted-foreground",
                     )}
                   >
                     {slot.badge}
@@ -90,19 +86,10 @@ export function HomeSlotRail({ side, slots, activeSlot, recommendedSlot, onToggl
                 <div className="flex items-center gap-2">
                   <span style={{ fontVariationSettings: '"wght" 540' }}>{slot.label}</span>
                   {isRecommended ? (
-                    <span
-                      className={cn(
-                        "font-mono-ui text-[10px] uppercase tracking-[0.2em]",
-                        isActive ? "text-[#18191a]/60" : "text-muted-foreground"
-                      )}
-                    >
-                      {t("home.slotRail.recommended")}
-                    </span>
+                    <span className={cn("font-mono-ui text-[10px] uppercase tracking-[0.2em]", isActive ? "text-[#18191a]/60" : "text-muted-foreground")}>{t("home.slotRail.recommended")}</span>
                   ) : null}
                 </div>
-                <p className={cn("text-sm leading-6", isActive ? "text-[#18191a]/72" : "text-muted-foreground")}>
-                  {slot.description}
-                </p>
+                <p className={cn("text-sm leading-6", isActive ? "text-[#18191a]/72" : "text-muted-foreground")}>{slot.description}</p>
               </div>
             </button>
           )

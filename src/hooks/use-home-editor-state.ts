@@ -51,7 +51,7 @@ export function useHomeEditorState({ slots, defaultSlot = null }: UseHomeEditorS
       setDrawerSide(slot.side)
       setDrawerOpen(true)
     },
-    [slotMap]
+    [slotMap],
   )
 
   const closeDrawer = useCallback(() => {
@@ -68,7 +68,7 @@ export function useHomeEditorState({ slots, defaultSlot = null }: UseHomeEditorS
 
       openSlot(slotId)
     },
-    [activeSlot, closeDrawer, drawerOpen, openSlot]
+    [activeSlot, closeDrawer, drawerOpen, openSlot],
   )
 
   const focusDefaultSlot = useCallback(() => {

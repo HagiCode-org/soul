@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { SITE_EVENT_STRING_MAX_LENGTH, SITE_POSTHOG_EVENTS, captureSiteEvent } from "@/lib/posthog-events"
 
@@ -34,11 +34,7 @@ describe("site PostHog capture wrapper", () => {
   it("sends an allowlisted event to a loaded SDK with the expected properties", () => {
     const posthog = createFakePostHog()
 
-    captureSiteEvent(
-      "soul_preview_copied",
-      { can_compose: true, main_selected: true, rule_selected: false, inspiration_selected: false },
-      { posthog }
-    )
+    captureSiteEvent("soul_preview_copied", { can_compose: true, main_selected: true, rule_selected: false, inspiration_selected: false }, { posthog })
 
     expect(posthog.has_opted_out_capturing).toHaveBeenCalledTimes(1)
     expect(posthog.capture).toHaveBeenCalledWith("soul_preview_copied", {
@@ -71,21 +67,25 @@ describe("site PostHog capture wrapper", () => {
 
     captureSiteEvent("soul_fragment_selected", { slot: "rule", fragment_id: "frag-042", custom_prompt: "secret" }, { posthog })
 
-    expect(posthog.capture).toHaveBeenCalledWith("soul_fragment_selected", { slot: "rule", fragment_id: "frag-042" })
+    expect(posthog.capture).toHaveBeenCalledWith("soul_fragment_selected", {
+      slot: "rule",
+      fragment_id: "frag-042",
+    })
   })
 
   it("drops non-primitive, wrong-kind and out-of-enum values", () => {
     const posthog = createFakePostHog()
 
-    captureSiteEvent(
-      "soul_fragment_selected",
-      { slot: "elsewhere", fragment_id: { id: "frag-042" } as unknown as string },
-      { posthog }
-    )
+    captureSiteEvent("soul_fragment_selected", { slot: "elsewhere", fragment_id: { id: "frag-042" } as unknown as string }, { posthog })
     captureSiteEvent(
       "soul_preview_copied",
-      { can_compose: "yes" as unknown as boolean, main_selected: ["x"] as unknown as boolean, rule_selected: 1 as unknown as boolean, inspiration_selected: null as unknown as boolean },
-      { posthog }
+      {
+        can_compose: "yes" as unknown as boolean,
+        main_selected: ["x"] as unknown as boolean,
+        rule_selected: 1 as unknown as boolean,
+        inspiration_selected: null as unknown as boolean,
+      },
+      { posthog },
     )
 
     expect(posthog.capture).toHaveBeenNthCalledWith(1, "soul_fragment_selected", {})
@@ -107,8 +107,16 @@ describe("site PostHog capture wrapper", () => {
 
     captureSiteEvent(
       "soul_fragment_selected",
-      { slot: "main", fragment_id: "frag-042", site_id: "soul", locale: "en-US", page_type: "home", site_framework: "astro", hagilight_version: "0.18.0" },
-      { posthog }
+      {
+        slot: "main",
+        fragment_id: "frag-042",
+        site_id: "soul",
+        locale: "en-US",
+        page_type: "home",
+        site_framework: "astro",
+        hagilight_version: "0.18.0",
+      },
+      { posthog },
     )
 
     const sent = posthog.capture.mock.calls[0]?.[1] as Record<string, unknown>
@@ -216,7 +224,11 @@ describe("site PostHog capture wrapper", () => {
       expect(posthog.capture).toHaveBeenCalledTimes(1)
       const [sentName, sentProperties] = posthog.capture.mock.calls[0] as [string, Record<string, unknown>]
       expect(sentName).toBe(name)
-      expect(Object.keys(sentProperties).sort()).toEqual(Object.keys(keys).filter((key) => key in noisyInput).sort())
+      expect(Object.keys(sentProperties).sort()).toEqual(
+        Object.keys(keys)
+          .filter((key) => key in noisyInput)
+          .sort(),
+      )
       expect(Object.keys(sentProperties).sort()).toEqual([...EXPECTED_ALLOWLIST[name]].sort())
       expect(JSON.stringify(sentProperties)).not.toMatch(/https?:|private|secret/)
     }

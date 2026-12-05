@@ -44,17 +44,13 @@ export function FoundationGrid() {
         <div className="space-y-3">
           <Badge variant="outline">Foundation grid</Badge>
           <div className="space-y-2">
-            <h2 className="font-display text-4xl leading-none tracking-[-0.04em] sm:text-5xl">
-              Stable sections. Minimal drift.
-            </h2>
+            <h2 className="font-display text-4xl leading-none tracking-[-0.04em] sm:text-5xl">Stable sections. Minimal drift.</h2>
             <p className="text-muted-foreground max-w-2xl text-base leading-7">
               The homepage keeps named blocks, clear affordances, and reusable internals so future work extends the site instead of replacing it.
             </p>
           </div>
         </div>
-        <div className="rounded-full border border-border/70 bg-background/65 px-4 py-2 text-sm text-muted-foreground">
-          shadcn/ui baseline with Soul-specific tokens.
-        </div>
+        <div className="rounded-full border border-border/70 bg-background/65 px-4 py-2 text-sm text-muted-foreground">shadcn/ui baseline with Soul-specific tokens.</div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -93,15 +89,9 @@ export function FoundationGrid() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">
-              Content slot
-            </div>
-            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">
-              Feature slot
-            </div>
-            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">
-              Future slot
-            </div>
+            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">Content slot</div>
+            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">Feature slot</div>
+            <div className="rounded-[22px] border border-dashed border-border/80 bg-background/70 p-4 text-sm text-muted-foreground">Future slot</div>
           </CardContent>
         </Card>
 

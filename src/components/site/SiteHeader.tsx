@@ -3,12 +3,7 @@ import { useTranslation } from "react-i18next"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  getHeaderNavigationLinks,
-  getSiteLinkAnalyticsAttributes,
-  getSiteLinkRel,
-  getSiteLinkTarget,
-} from "@/components/site/site-links"
+import { getHeaderNavigationLinks, getSiteLinkAnalyticsAttributes, getSiteLinkRel, getSiteLinkTarget } from "@/components/site/site-links"
 import { changeLocale } from "@/i18n/config"
 import { LOCALE_LABELS, SUPPORTED_LOCALES, normalizeLocale } from "@/i18n/locales"
 import type { ThemeMode } from "@/hooks/use-theme-mode"
@@ -32,18 +27,13 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
 
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-3">
-            <span
-              className="font-display text-[1.85rem] leading-none tracking-[-0.01em] sm:text-[2.2rem]"
-              style={{ fontVariationSettings: '"wght" 500' }}
-            >
+            <span className="font-display text-[1.85rem] leading-none tracking-[-0.01em] sm:text-[2.2rem]" style={{ fontVariationSettings: '"wght" 500' }}>
               HagiSoul
             </span>
             <Badge variant="outline">{t("site.header.brandBadge")}</Badge>
           </div>
           <p className="site-section-kicker">{t("site.header.brandBadge")}</p>
-          <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-            {t("site.header.description")}
-          </p>
+          <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">{t("site.header.description")}</p>
         </div>
       </div>
 
@@ -67,10 +57,7 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div
-            data-locale-switcher="true"
-            className="site-surface-soft inline-flex items-center rounded-full px-3 py-1.5"
-          >
+          <div data-locale-switcher="true" className="site-surface-soft inline-flex items-center rounded-full px-3 py-1.5">
             <select
               aria-label={t("site.header.languageSwitcherAria")}
               data-locale-select="true"

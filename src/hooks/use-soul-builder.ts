@@ -86,10 +86,7 @@ export function useSoulBuilder() {
     }
   }, [])
 
-  const categories = useMemo(
-    () => [ALL_CATEGORY_ID, ...new Set(materials.mainFragments.map((fragment) => fragment.meta.category).filter(Boolean) as string[])],
-    [materials.mainFragments]
-  )
+  const categories = useMemo(() => [ALL_CATEGORY_ID, ...new Set(materials.mainFragments.map((fragment) => fragment.meta.category).filter(Boolean) as string[])], [materials.mainFragments])
 
   const filteredMainFragments = useMemo(() => {
     const query = libraryQuery.trim().toLowerCase()
@@ -141,7 +138,7 @@ export function useSoulBuilder() {
       ruleFragment: resolvedFragments.ruleFragment ? resolveLocalizedSoulFragment(resolvedFragments.ruleFragment, locale) : null,
       inspirationFragment: resolvedFragments.inspirationFragment ? resolveLocalizedSoulFragment(resolvedFragments.inspirationFragment, locale) : null,
     }),
-    [locale, resolvedFragments.inspirationFragment, resolvedFragments.mainFragment, resolvedFragments.ruleFragment]
+    [locale, resolvedFragments.inspirationFragment, resolvedFragments.mainFragment, resolvedFragments.ruleFragment],
   )
   const effectiveMainSlotText = draft.mainSlotText || localizedResolvedFragments.mainFragment?.content || ""
   const effectiveRuleSlotText = draft.ruleSlotText || localizedResolvedFragments.ruleFragment?.content || ""
@@ -154,9 +151,9 @@ export function useSoulBuilder() {
           ruleSlotText: effectiveRuleSlotText,
           customPrompt: draft.customPrompt,
         },
-        localizedResolvedFragments
+        localizedResolvedFragments,
       ),
-    [draft.customPrompt, effectiveMainSlotText, effectiveRuleSlotText, localizedResolvedFragments]
+    [draft.customPrompt, effectiveMainSlotText, effectiveRuleSlotText, localizedResolvedFragments],
   )
 
   const currentDraft = useMemo(
@@ -167,44 +164,50 @@ export function useSoulBuilder() {
       name: buildDraftName(localizedResolvedFragments.mainFragment, localizedResolvedFragments.ruleFragment),
       previewText: preview.text,
     }),
-    [draft, effectiveMainSlotText, effectiveRuleSlotText, localizedResolvedFragments.mainFragment, localizedResolvedFragments.ruleFragment, preview.text]
+    [draft, effectiveMainSlotText, effectiveRuleSlotText, localizedResolvedFragments.mainFragment, localizedResolvedFragments.ruleFragment, preview.text],
   )
   const canCompose = Boolean(effectiveMainSlotText.trim() && effectiveRuleSlotText.trim())
   const previewHint = getIncompletePreviewHint(preview.missing)
 
-  const selectMainFragment = useCallback((fragmentId: string) => {
-    if (draft.selectedMainFragmentId !== fragmentId) {
-      captureSiteEvent("soul_fragment_selected", { slot: "main", fragment_id: fragmentId })
-    }
-    setDraft((current) => {
-      const fragment = materials.mainFragments.find((item) => item.fragmentId === fragmentId)
-      const localized = fragment ? resolveLocalizedFragment(fragment, locale) : null
-      return touchDraft({
-        ...current,
-        selectedMainFragmentId: fragmentId,
-        mainSlotText: localized?.content ?? current.mainSlotText,
+  const selectMainFragment = useCallback(
+    (fragmentId: string) => {
+      if (draft.selectedMainFragmentId !== fragmentId) {
+        captureSiteEvent("soul_fragment_selected", { slot: "main", fragment_id: fragmentId })
+      }
+      setDraft((current) => {
+        const fragment = materials.mainFragments.find((item) => item.fragmentId === fragmentId)
+        const localized = fragment ? resolveLocalizedFragment(fragment, locale) : null
+        return touchDraft({
+          ...current,
+          selectedMainFragmentId: fragmentId,
+          mainSlotText: localized?.content ?? current.mainSlotText,
+        })
       })
-    })
-  }, [draft.selectedMainFragmentId, locale, materials.mainFragments])
+    },
+    [draft.selectedMainFragmentId, locale, materials.mainFragments],
+  )
 
   const clearMainFragment = useCallback(() => {
     setDraft((current) => touchDraft({ ...current, selectedMainFragmentId: null, mainSlotText: "" }))
   }, [])
 
-  const selectRuleFragment = useCallback((fragmentId: string) => {
-    if (draft.selectedRuleFragmentId !== fragmentId) {
-      captureSiteEvent("soul_fragment_selected", { slot: "rule", fragment_id: fragmentId })
-    }
-    setDraft((current) => {
-      const fragment = materials.expressionFragments.find((item) => item.fragmentId === fragmentId)
-      const localized = fragment ? resolveLocalizedFragment(fragment, locale) : null
-      return touchDraft({
-        ...current,
-        selectedRuleFragmentId: fragmentId,
-        ruleSlotText: localized?.content ?? current.ruleSlotText,
+  const selectRuleFragment = useCallback(
+    (fragmentId: string) => {
+      if (draft.selectedRuleFragmentId !== fragmentId) {
+        captureSiteEvent("soul_fragment_selected", { slot: "rule", fragment_id: fragmentId })
+      }
+      setDraft((current) => {
+        const fragment = materials.expressionFragments.find((item) => item.fragmentId === fragmentId)
+        const localized = fragment ? resolveLocalizedFragment(fragment, locale) : null
+        return touchDraft({
+          ...current,
+          selectedRuleFragmentId: fragmentId,
+          ruleSlotText: localized?.content ?? current.ruleSlotText,
+        })
       })
-    })
-  }, [draft.selectedRuleFragmentId, locale, materials.expressionFragments])
+    },
+    [draft.selectedRuleFragmentId, locale, materials.expressionFragments],
+  )
 
   const clearRuleFragment = useCallback(() => {
     setDraft((current) => touchDraft({ ...current, selectedRuleFragmentId: null, ruleSlotText: "" }))
@@ -229,7 +232,7 @@ export function useSoulBuilder() {
         },
       })
     },
-    [draft.inspirationSoulId, locale, materials]
+    [draft.inspirationSoulId, locale, materials],
   )
 
   const clearSelectedInspiration = useCallback(() => {

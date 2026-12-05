@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, vi } from "vite-plus/test"
 
 import { PreviewPanel } from "@/components/builder/PreviewPanel"
 import { createEmptyDraft } from "@/lib/builder/draft"
@@ -15,7 +15,7 @@ describe("PreviewPanel", () => {
         ruleSlotText: "",
         customPrompt: "",
       },
-      { mainFragment: materials.mainFragments[0], ruleFragment: null, inspirationFragment: null }
+      { mainFragment: materials.mainFragments[0], ruleFragment: null, inspirationFragment: null },
     )
 
     render(
@@ -30,7 +30,7 @@ describe("PreviewPanel", () => {
         onRuleSlotTextChange={vi.fn()}
         onCustomPromptChange={vi.fn()}
         onCopy={vi.fn()}
-      />
+      />,
     )
 
     expect(screen.getByRole("button", { name: "Copy preview" })).toBeDisabled()

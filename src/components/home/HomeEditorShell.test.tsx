@@ -1,7 +1,7 @@
 import { BookOpenText, FlaskConical } from "lucide-react"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { HomeContextDrawer } from "@/components/home/HomeContextDrawer"
 import { HomeEditorShell } from "@/components/home/HomeEditorShell"
@@ -42,7 +42,12 @@ function Harness() {
         activeSlot={editor.activeSlot}
         recommendedSlot={editor.defaultFocusSlot}
         onSlotToggle={editor.toggleSlot}
-        workbench={<section><h1>中央工作区</h1><p>预览保持可见</p></section>}
+        workbench={
+          <section>
+            <h1>中央工作区</h1>
+            <p>预览保持可见</p>
+          </section>
+        }
       />
       <HomeContextDrawer
         open={editor.drawerOpen}

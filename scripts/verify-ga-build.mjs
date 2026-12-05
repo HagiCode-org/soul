@@ -58,9 +58,7 @@ for (const [, locale, template] of localeTemplates) {
 
 // Every RSS link in every footer (visible and locale templates) must resolve to a published feed file.
 const footerSegments = [...html.matchAll(/<footer[\s\S]*?<\/footer>/gu)].map(([segment]) => segment)
-const rssHrefs = new Set(
-  footerSegments.flatMap((segment) => [...segment.matchAll(/href="([^"]*rss[^"]*\.xml)"/gu)].map(([, href]) => href)),
-)
+const rssHrefs = new Set(footerSegments.flatMap((segment) => [...segment.matchAll(/href="([^"]*rss[^"]*\.xml)"/gu)].map(([, href]) => href)))
 if (rssHrefs.size === 0) {
   throw new Error("Built footers link to no RSS feed")
 }

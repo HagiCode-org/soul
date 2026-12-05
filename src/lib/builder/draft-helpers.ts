@@ -31,11 +31,7 @@ function findFragmentByTitle(fragments: SoulFragment[], title: string | undefine
   return fragments.find((fragment) => fragment.title === title) ?? null
 }
 
-export function applyInspirationFragment(
-  draft: SoulBuilderDraft,
-  inspirationFragment: SoulFragment,
-  materials: BuilderMaterials
-): SoulBuilderDraft {
+export function applyInspirationFragment(draft: SoulBuilderDraft, inspirationFragment: SoulFragment, materials: BuilderMaterials): SoulBuilderDraft {
   const mainFragment = findFragmentByTitle(materials.mainFragments, inspirationFragment.meta.mainCatalogName)
   const ruleFragment = findFragmentByTitle(materials.expressionFragments, inspirationFragment.meta.orthogonalCatalogName)
 

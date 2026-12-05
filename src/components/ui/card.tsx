@@ -3,16 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card"
-      className={cn(
-        "flex flex-col gap-4 rounded-[20px] border bg-card p-5 text-card-foreground shadow-[var(--panel-shadow)] backdrop-blur-sm",
-        className
-      )}
-      {...props}
-    />
-  )
+  return <div data-slot="card" className={cn("flex flex-col gap-4 rounded-[20px] border bg-card p-5 text-card-foreground shadow-[var(--panel-shadow)] backdrop-blur-sm", className)} {...props} />
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -20,20 +11,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn("font-display text-lg leading-none tracking-[-0.01em]", className)}
-      style={{ fontVariationSettings: '"wght" 540' }}
-      {...props}
-    />
-  )
+  return <div data-slot="card-title" className={cn("font-display text-lg leading-none tracking-[-0.01em]", className)} style={{ fontVariationSettings: '"wght" 540' }} {...props} />
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div data-slot="card-description" className={cn("text-sm leading-6 text-muted-foreground", className)} {...props} />
-  )
+  return <div data-slot="card-description" className={cn("text-sm leading-6 text-muted-foreground", className)} {...props} />
 }
 
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {

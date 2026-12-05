@@ -70,20 +70,12 @@ export function PreviewPanel({
   const translatedFeedback = translateMessage(t, feedbackMessage)
   const mainSummary = summarizeSlotText(draft.mainSlotText, t("builder.preview.slots.main.emptySummary"))
   const ruleSummary = summarizeSlotText(draft.ruleSlotText, t("builder.preview.slots.rule.emptySummary"))
-  const customSummary = hasCustomSlot
-    ? t("builder.preview.slots.custom.filledSummary", { count: draft.customPrompt.trim().length })
-    : t("builder.preview.slots.custom.emptySummary")
+  const customSummary = hasCustomSlot ? t("builder.preview.slots.custom.filledSummary", { count: draft.customPrompt.trim().length }) : t("builder.preview.slots.custom.emptySummary")
   const feedbackText = translatedFeedback ?? translatedPreviewHint ?? t("builder.preview.feedbackSummary", { filled: filledSlotCount })
-  const previewFallbackText = hasMainSlot || hasRuleSlot || hasCustomSlot
-    ? t("builder.preview.fallbackPartial")
-    : t("builder.preview.fallbackInitial")
-  const nextActionText = canCompose ? t("builder.preview.nextReady") : translatedPreviewHint ?? t("builder.preview.nextIncomplete")
+  const previewFallbackText = hasMainSlot || hasRuleSlot || hasCustomSlot ? t("builder.preview.fallbackPartial") : t("builder.preview.fallbackInitial")
+  const nextActionText = canCompose ? t("builder.preview.nextReady") : (translatedPreviewHint ?? t("builder.preview.nextIncomplete"))
   const hasResolvedPreviewTitle = Boolean(preview.title.trim())
-  const previewTitle = hasResolvedPreviewTitle
-    ? preview.title
-    : draft.name === "未命名角色"
-      ? t("builder.preview.untitledSoul")
-      : draft.name
+  const previewTitle = hasResolvedPreviewTitle ? preview.title : draft.name === "未命名角色" ? t("builder.preview.untitledSoul") : draft.name
 
   return (
     <Card className={cn("h-full overflow-hidden rounded-[28px] p-0", isWorkbench && "shadow-[var(--floating-shadow)]")}>
@@ -96,19 +88,11 @@ export function PreviewPanel({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <p className="site-section-kicker">{t("builder.preview.previewEyebrow")}</p>
-            <CardTitle
-              className={cn("font-display tracking-[-0.01em]", isWorkbench ? "text-[2.35rem] sm:text-[3.2rem]" : "text-4xl")}
-              style={{ fontVariationSettings: '"wght" 500' }}
-            >
+            <CardTitle className={cn("font-display tracking-[-0.01em]", isWorkbench ? "text-[2.35rem] sm:text-[3.2rem]" : "text-4xl")} style={{ fontVariationSettings: '"wght" 500' }}>
               {t("builder.preview.panelTitle")}
             </CardTitle>
           </div>
-          <div
-            className={cn(
-              "site-status-pill",
-              canCompose ? "border-white/12 bg-white/88 text-[#18191a]" : "border-border bg-[color:var(--surface-void)] text-muted-foreground"
-            )}
-          >
+          <div className={cn("site-status-pill", canCompose ? "border-white/12 bg-white/88 text-[#18191a]" : "border-border bg-[color:var(--surface-void)] text-muted-foreground")}>
             {canCompose ? <ShieldCheck size={16} /> : <FileWarning size={16} />}
             {canCompose ? t("builder.preview.previewReady") : t("builder.preview.previewIncomplete")}
           </div>
@@ -188,7 +172,7 @@ export function PreviewPanel({
           <pre
             className={cn(
               "mt-5 overflow-auto rounded-[18px] border p-4 font-mono-ui text-[13px] leading-7 whitespace-pre-wrap shadow-[0_1px_0_rgba(255,255,255,0.04)_inset]",
-              isWorkbench ? "min-h-[22rem]" : "min-h-[16rem]"
+              isWorkbench ? "min-h-[22rem]" : "min-h-[16rem]",
             )}
             style={{
               background: "var(--preview-code-bg)",
@@ -203,7 +187,9 @@ export function PreviewPanel({
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)]">
           <div className="rounded-[20px] border border-border bg-[color:var(--surface-inset)] px-4 py-4 text-sm text-muted-foreground shadow-[var(--ring-shadow)]">
             <p className="site-section-kicker">{t("builder.preview.currentCompositionTitle")}</p>
-            <p className="mt-3 text-foreground" style={{ fontVariationSettings: '"wght" 480' }}>{t("builder.preview.currentCompositionMain", { value: mainSummary })}</p>
+            <p className="mt-3 text-foreground" style={{ fontVariationSettings: '"wght" 480' }}>
+              {t("builder.preview.currentCompositionMain", { value: mainSummary })}
+            </p>
             <p className="mt-2">{t("builder.preview.currentCompositionRule", { value: ruleSummary })}</p>
             <p className="mt-2">{t("builder.preview.currentCompositionCustom", { value: customSummary })}</p>
           </div>

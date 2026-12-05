@@ -12,12 +12,8 @@ export function HeroSection() {
         <div className="space-y-5">
           <Badge>Vite 8 / React 19</Badge>
           <div className="space-y-4">
-            <p className="text-muted-foreground text-sm uppercase tracking-[0.32em]">
-              soulful AI frontends
-            </p>
-            <h1 className="font-display text-5xl leading-[0.92] tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl">
-              Build a deliberate shell before the product grows noisy.
-            </h1>
+            <p className="text-muted-foreground text-sm uppercase tracking-[0.32em]">soulful AI frontends</p>
+            <h1 className="font-display text-5xl leading-[0.92] tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl">Build a deliberate shell before the product grows noisy.</h1>
             <p className="text-muted-foreground max-w-xl text-base leading-7 sm:text-lg">
               Soul starts with stable entrypoints, shared primitives, and an editorial landing surface that can absorb future content without rebuilding the frame.
             </p>
@@ -57,9 +53,7 @@ export function HeroSection() {
         <div className="absolute inset-x-8 top-0 h-24 rounded-full bg-primary/10 blur-3xl" />
         <CardHeader className="relative space-y-3">
           <Badge variant="secondary">Preview lane</Badge>
-          <CardTitle className="font-display text-3xl leading-tight">
-            Hold the first visitor journey. Keep the backend outside the door.
-          </CardTitle>
+          <CardTitle className="font-display text-3xl leading-tight">Hold the first visitor journey. Keep the backend outside the door.</CardTitle>
           <CardDescription className="max-w-md leading-6">
             The first iteration stays static on purpose. It proves the alias chain, token system, and component registry before real APIs arrive.
           </CardDescription>

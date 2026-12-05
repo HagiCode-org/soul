@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest"
-import { beforeEach } from "vitest"
+import { beforeEach } from "vite-plus/test"
 
 import { initializeI18n } from "@/i18n/config"
 import { DEFAULT_LOCALE } from "@/i18n/locales"

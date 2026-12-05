@@ -80,7 +80,7 @@ export function saveDraftSnapshot(
     mainFragment: SoulFragment | null
     ruleFragment: SoulFragment | null
   },
-  storage: StorageLike | null | undefined = typeof window !== "undefined" ? window.localStorage : null
+  storage: StorageLike | null | undefined = typeof window !== "undefined" ? window.localStorage : null,
 ) {
   if (!canUseStorage(storage)) {
     return null

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { buildDraftName, createEmptyDraft } from "@/lib/builder/draft"
 import { createLocalMaterials } from "@/lib/builder/material-repository"
@@ -29,7 +29,7 @@ describe("preview and storage", () => {
         ruleSlotText: ruleFragment.content,
         customPrompt: "全部输出使用简体中文。",
       },
-      { mainFragment, ruleFragment, inspirationFragment: null }
+      { mainFragment, ruleFragment, inspirationFragment: null },
     )
 
     expect(preview.isComplete).toBe(true)
@@ -39,14 +39,13 @@ describe("preview and storage", () => {
   })
 
   it("reports incomplete preview when core selections are missing", () => {
-    const preview = compilePreview(
-      { mainSlotText: "", ruleSlotText: "", customPrompt: "" },
-      { mainFragment: null, ruleFragment: null, inspirationFragment: null }
-    )
+    const preview = compilePreview({ mainSlotText: "", ruleSlotText: "", customPrompt: "" }, { mainFragment: null, ruleFragment: null, inspirationFragment: null })
 
     expect(preview.isComplete).toBe(false)
     expect(preview.missing).toEqual(["main", "rule"])
-    expect(getIncompletePreviewHint(preview.missing)).toEqual({ key: "builder.preview.hints.missingBoth" })
+    expect(getIncompletePreviewHint(preview.missing)).toEqual({
+      key: "builder.preview.hints.missingBoth",
+    })
   })
 
   it("saves snapshots and normalizes legacy versions on read", () => {
@@ -67,7 +66,7 @@ describe("preview and storage", () => {
         previewText: "preview",
       },
       { mainFragment, ruleFragment },
-      storage
+      storage,
     )
 
     expect(snapshot?.draft.name).toBe(buildDraftName(mainFragment, ruleFragment))
@@ -90,7 +89,7 @@ describe("preview and storage", () => {
             updatedAt: "2026-03-24T00:00:00.000Z",
           },
         },
-      ])
+      ]),
     )
 
     const normalized = readSnapshots(storage)
@@ -119,7 +118,7 @@ describe("preview and storage", () => {
             previewText: "preview",
           },
         },
-      ])
+      ]),
     )
 
     const restored = restoreLatestDraft(storage)

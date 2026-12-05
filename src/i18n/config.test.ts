@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vite-plus/test"
 
 import { i18n, initializeI18n } from "@/i18n/config"
 import { LOCALE_STORAGE_KEY } from "@/i18n/locales"

@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react"
-import { beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { beforeAll, beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { BuilderHeroIntro } from "./BuilderHeroIntro"
 import { installGaEventTracking } from "@hagicode/hagilight-core/analytics-events"
@@ -15,9 +15,7 @@ beforeEach(() => {
 
 describe("BuilderHeroIntro click tracking", () => {
   it("sends one soul_hero navigation event for the documentation call to action", () => {
-    const { container } = render(
-      <BuilderHeroIntro mainCount={3} ruleCount={2} ready remoteMessage={null} />,
-    )
+    const { container } = render(<BuilderHeroIntro mainCount={3} ruleCount={2} ready remoteMessage={null} />)
     const docsLink = container.querySelector<HTMLAnchorElement>('a[href="https://docs.hagicode.com/"]')
     expect(docsLink).not.toBeNull()
 
@@ -37,9 +35,7 @@ describe("BuilderHeroIntro click tracking", () => {
   })
 
   it("sends nothing for the in-page workbench anchor", () => {
-    const { container } = render(
-      <BuilderHeroIntro mainCount={3} ruleCount={2} ready remoteMessage={null} />,
-    )
+    const { container } = render(<BuilderHeroIntro mainCount={3} ruleCount={2} ready remoteMessage={null} />)
     const workbenchLink = container.querySelector<HTMLAnchorElement>('a[href="#home-workbench"]')
     expect(workbenchLink).not.toBeNull()
 

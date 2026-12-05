@@ -20,14 +20,10 @@ export function compilePreview(
     mainFragment: SoulFragment | null
     ruleFragment: SoulFragment | null
     inspirationFragment: SoulFragment | null
-  }
+  },
 ): PreviewCompilation {
   const missing = buildMissing(draft.mainSlotText, draft.ruleSlotText)
-  const sections = [
-    draft.mainSlotText.trim() || null,
-    draft.ruleSlotText.trim() || null,
-    draft.customPrompt.trim() || null,
-  ].filter((section): section is string => Boolean(section))
+  const sections = [draft.mainSlotText.trim() || null, draft.ruleSlotText.trim() || null, draft.customPrompt.trim() || null].filter((section): section is string => Boolean(section))
 
   const text = sections.join("\n\n")
   const title = [fragments.mainFragment?.title, fragments.ruleFragment?.title].filter(Boolean).join(" · ")

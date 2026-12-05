@@ -14,15 +14,7 @@ type HomeContextDrawerProps = {
   children?: React.ReactNode
 }
 
-export function HomeContextDrawer({
-  open,
-  side,
-  title,
-  description,
-  emptyState,
-  onClose,
-  children,
-}: HomeContextDrawerProps) {
+export function HomeContextDrawer({ open, side, title, description, emptyState, onClose, children }: HomeContextDrawerProps) {
   const { t } = useTranslation()
 
   return (
@@ -54,9 +46,7 @@ export function HomeContextDrawer({
 
         <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
           {children ?? (
-            <div className="rounded-[18px] border border-dashed bg-[color:var(--surface-void)] px-4 py-6 text-sm leading-6 text-muted-foreground shadow-[var(--ring-shadow)]">
-              {emptyState}
-            </div>
+            <div className="rounded-[18px] border border-dashed bg-[color:var(--surface-void)] px-4 py-6 text-sm leading-6 text-muted-foreground shadow-[var(--ring-shadow)]">{emptyState}</div>
           )}
         </div>
       </SheetContent>
