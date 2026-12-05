@@ -1,9 +1,9 @@
-import { fileURLToPath } from "node:url";
+import { fileURLToPath } from "node:url"
 
-import react from "@astrojs/react";
-import { hagilight, hagilightFavicon } from "@hagicode/hagilight/integration";
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import react from "@astrojs/react"
+import { hagilight, hagilightFavicon } from "@hagicode/hagilight/integration"
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig } from "astro/config"
 
 export default defineConfig({
   site: "https://soul.hagicode.com",
@@ -17,4 +17,4 @@ export default defineConfig({
       },
     },
   },
-});
+})

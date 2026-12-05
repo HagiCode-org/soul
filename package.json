@@ -9,7 +9,7 @@
     "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; export NODE_ENV=\"${NODE_ENV:-production}\"; pnpm run prepare:i18n && astro build && node scripts/verify-ga-build.mjs",
     "lint": "eslint .",
     "preview": "astro preview",
-    "test": "pnpm run prepare:i18n && vitest run",
+    "test": "pnpm run prepare:i18n && vp test run",
     "sync:agent-templates": "node ./scripts/generate-agent-templates.mjs",
     "i18n:audit": "hagi18n audit --config hagi18n.yaml",
     "i18n:report": "hagi18n report --config hagi18n.yaml",
@@ -20,7 +20,7 @@
     "i18n:prune:write": "hagi18n prune --config hagi18n.yaml --from en-US --write",
     "i18n:generate": "node scripts/generate-i18n-resources.mjs",
     "prepare:i18n": "pnpm run i18n:generate",
-    "i18n:check": "pnpm run i18n:audit && pnpm run i18n:doctor && pnpm run prepare:i18n && node scripts/generate-i18n-resources.mjs --check && vitest run scripts/__tests__/generate-i18n-resources.test.mjs src/i18n/config.test.ts src/__tests__/HomePage.test.tsx",
+    "i18n:check": "pnpm run i18n:audit && pnpm run i18n:doctor && pnpm run prepare:i18n && node scripts/generate-i18n-resources.mjs --check && vp test run scripts/__tests__/generate-i18n-resources.test.mjs src/i18n/config.test.ts src/__tests__/HomePage.test.tsx",
     "check:registry": "node scripts/check-registry-neutrality.mjs",
     "test:registry": "node --test scripts/check-registry-neutrality.node-test.mjs"
   },
@@ -65,8 +65,8 @@
     "jsdom": "^29.0.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^8.0.2",
-    "vitest": "^5.0.5"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.16.1"
 }
