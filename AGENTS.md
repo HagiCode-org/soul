@@ -35,6 +35,7 @@ pnpm run i18n:check    # audit + doctor + generated-resource check + i18n tests
 - `src/data/`: generated reference materials (`reference-materials.generated.ts`) and `generated/agent-templates/`
 - `src/i18n/locales-source/`: YAML source of truth for UI copy (`src/i18n/resources/` is generated)
 - `scripts/`: material, agent-template and i18n generation, `verify-ga-build.mjs`
+- `.gitea/workflows/sync-main.yml`: keeps GitHub's `main` following this repository's `main` on the NAS (fast-forward only); it does not deploy
 - `hagi18n.yaml`: i18n configuration
 
 ## Agent Guidelines
