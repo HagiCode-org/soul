@@ -31,3 +31,16 @@ pnpm run dev
 ```
 
 The app starts with the local Astro development server.
+
+## Build, Test and Lint
+
+```bash
+pnpm run build            # i18n generation, Astro build, then scripts/verify-ga-build.mjs
+pnpm test                 # i18n generation, then vp test run
+pnpm run lint             # eslint .
+pnpm run check:registry   # registry-neutrality check (also run in CI)
+```
+
+Locale copy is maintained as YAML under `src/i18n/locales-source/`. `src/i18n/resources/` and
+`src/data/generated/` are generated, so do not edit them by hand. See `AGENTS.md` for the i18n and
+reference-material commands.
