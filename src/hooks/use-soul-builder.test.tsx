@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { useEffect } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { useTranslation } from "react-i18next"
 
@@ -121,7 +122,10 @@ type Builder = ReturnType<typeof useSoulBuilder>
 const probe: { builder: Builder | null } = { builder: null }
 
 function BuilderProbe() {
-  probe.builder = useSoulBuilder()
+  const value = useSoulBuilder()
+  useEffect(() => {
+    probe.builder = value
+  })
   return null
 }
 
