@@ -37,7 +37,7 @@ The app starts with the local Astro development server.
 ```bash
 pnpm run build            # i18n generation, Astro build, then scripts/verify-ga-build.mjs
 pnpm test                 # i18n generation, then vp test run
-pnpm run lint             # eslint .
+pnpm run lint             # vp lint .
 pnpm run check:registry   # registry-neutrality check (also run in CI)
 ```
 
