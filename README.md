@@ -44,3 +44,18 @@ pnpm run check:registry   # registry-neutrality check (also run in CI)
 Locale copy is maintained as YAML under `src/i18n/locales-source/`. `src/i18n/resources/` and
 `src/data/generated/` are generated, so do not edit them by hand. See `AGENTS.md` for the i18n and
 reference-material commands.
+
+## 目录
+
+```text
+src/                       应用代码：React 组件、Astro 页面、数据与多语言资源
+src/i18n/locales-source/   界面文案的 YAML 源（src/i18n/resources/ 为生成物）
+scripts/                   素材同步、Agent 模板生成、i18n 生成与构建校验
+docs/                      i18n（hagi18n）流程说明
+public/                    静态资源
+DESIGN.md                  界面设计系统参考
+```
+
+## 许可证
+
+本仓库未附带 LICENSE 文件，`package.json` 标记为 `private`，未声明许可证。
