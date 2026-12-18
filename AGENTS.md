@@ -47,7 +47,7 @@ pnpm run i18n:check    # audit + doctor + generated-resource check + i18n tests
 - Run `pnpm run materials:sync` when upstream docs change to regenerate local reference materials.
 - Never hand-edit `src/i18n/resources/` or `src/data/generated/`; edit YAML sources and regenerate (`pnpm run i18n:generate`, `pnpm run sync:agent-templates`).
 - Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` pinned to the same exact version; footer, promo banner, SEO head, GA and PostHog (injected by the `hagilight()` integration) come from Hagilight, so do not add local duplicates (`pnpm run build` runs `scripts/verify-ga-build.mjs` and fails on duplicate loaders, including a second PostHog init).
-- Production deploys via `.github/workflows/soul-deploy-gh-pages.yml` (`gh-pages` branch with `esa.jsonc` + `dist/`).
+- Production deploys via `.github/workflows/soul-deploy-gh-pages.yml` (`gh-pages` branch with `esa.jsonc` + `dist/`). The published `esa.jsonc` is `.github/gh-pages/esa.jsonc`, which the workflow copies into the payload; the root `esa.jsonc` is not part of the deployed payload.
 
 ## PostHog Site Events
 
@@ -73,5 +73,7 @@ Site-level events are sent through `src/lib/posthog-events.ts` (`captureSiteEven
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
+- `overrides` in `pnpm-workspace.yaml` pins patched transitive versions for security advisories (cross-spawn, cookie, proxy-addr, vite). Keep these entries when upgrading dependencies, and read the comments in the file before removing one.
+- `minimumReleaseAgeExclude` exempts only `@hagicode/*` from pnpm 12's default one-day minimum release age, so a newly published version of any other package can fail `pnpm install` until it is a day old.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
