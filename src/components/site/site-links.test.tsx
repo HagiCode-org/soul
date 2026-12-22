@@ -11,7 +11,7 @@ describe("soul first-party link policy", () => {
   it.each([
     "https://docs.hagicode.com/",
     "https://hagicode.com",
-    "https://trait.hagicode.com",
+    "https://index.hagicode.com",
     "https://HAGICODE.COM/",
     "https://github.com/HagiCode-org/site",
     "https://github.com/hagicode-org/site/issues",
