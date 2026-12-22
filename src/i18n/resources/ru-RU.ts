@@ -48,10 +48,6 @@ export const ruRUResources = {
         "label": "Сайт",
         "ariaLabel": "Открыть сайт HagiCode"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "Открыть конструктор HagiTrait"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "Открыть репозиторий HagiCode на GitHub"

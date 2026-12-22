@@ -48,10 +48,6 @@ export const ptBRResources = {
         "label": "Site",
         "ariaLabel": "Abrir o site da HagiCode"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "Abrir o builder do HagiTrait"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "Abrir o repositório GitHub da HagiCode"

@@ -48,10 +48,6 @@ export const koKRResources = {
         "label": "웹사이트",
         "ariaLabel": "HagiCode 웹사이트 열기"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "HagiTrait 빌더 열기"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "HagiCode GitHub 저장소 열기"

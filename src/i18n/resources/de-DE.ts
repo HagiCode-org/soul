@@ -48,10 +48,6 @@ export const deDEResources = {
         "label": "Website",
         "ariaLabel": "Die HagiCode-Website öffnen"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "Den HagiTrait-Builder öffnen"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "Das HagiCode-GitHub-Repository öffnen"

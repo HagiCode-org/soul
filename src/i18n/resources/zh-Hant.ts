@@ -48,10 +48,6 @@ export const zhHantResources = {
         "label": "官網",
         "ariaLabel": "開啟 HagiCode 官網"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "開啟 HagiTrait 建構器"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "開啟 HagiCode GitHub 倉庫"

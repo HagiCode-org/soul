@@ -48,10 +48,6 @@ export const jaJPResources = {
         "label": "Web サイト",
         "ariaLabel": "HagiCode サイトを開く"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "HagiTrait ビルダーを開く"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "HagiCode GitHub リポジトリを開く"

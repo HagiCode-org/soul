@@ -48,10 +48,6 @@ export const frFRResources = {
         "label": "Site web",
         "ariaLabel": "Ouvrir le site HagiCode"
       },
-      "trait": {
-        "label": "Trait",
-        "ariaLabel": "Ouvrir le builder HagiTrait"
-      },
       "github": {
         "label": "GitHub",
         "ariaLabel": "Ouvrir le dépôt GitHub HagiCode"
