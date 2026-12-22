@@ -17,7 +17,6 @@ auditIdenticalAllowlist:
   translation.yml:
     - common.languages.zhCN # 语言切换标签
     - common.languages.enUS # 语言切换标签
-    - site.links.trait.label # 产品名
     - site.links.github.label # 品牌名
     - site.links.discord.label # 品牌名
     - site.links.email.label # 邮箱
