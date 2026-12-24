@@ -4,6 +4,9 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// Kept local on purpose: the package button's base classes would resize the 14–18px Lucide icons soul's buttons carry
+// (`[&_svg:not([class*='size-'])]:size-4`), add a press scale and its own easing, and its variants do not match soul's
+// pill, inset-highlight surfaces. Overriding those base classes per call would fight the package in every class.
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-medium tracking-[0.03em] outline-none transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {

@@ -1,11 +1,23 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@hagicode/ui/source.css";
 @import "@fontsource-variable/manrope";
 
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));
+
+/* The package Sheet renders its own overlay and gives it no className hook; keep soul's drawer scrim (light and dark). */
+[data-slot="sheet-overlay"] {
+  background: rgb(0 0 0 / 0.24) !important;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.dark [data-slot="sheet-overlay"] {
+  background: rgb(0 0 0 / 0.54) !important;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

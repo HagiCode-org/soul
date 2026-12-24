@@ -1,10 +1,12 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
+import { Badge as PackageBadge } from "@hagicode/ui/badge"
 
 import { cn } from "@/lib/utils"
 
-const badgeVariants = cva("font-mono-ui inline-flex w-fit items-center justify-center rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.2em] transition-colors", {
+// Soul's badge is a mono, uppercase pill with its own inset highlight. The package badge is a compact, sentence-case
+// chip; these classes are merged over it so the rendered look stays the same. Only the three variants soul uses are kept.
+const soulBadgeVariants = cva("font-mono-ui h-auto w-fit shrink overflow-visible gap-[normal] whitespace-normal rounded-full px-3 py-1 text-[11px] font-normal uppercase tracking-[0.2em] transition-colors", {
   variants: {
     variant: {
       default: "border-white/12 bg-white/82 text-[#18191a] shadow-[0_0_0_1px_rgba(255,255,255,0.1)_inset]",
@@ -17,18 +19,10 @@ const badgeVariants = cva("font-mono-ui inline-flex w-fit items-center justify-c
   },
 })
 
-function Badge({
-  className,
-  variant,
-  asChild = false,
-  ...props
-}: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot.Root : "span"
+type BadgeProps = Omit<React.ComponentProps<typeof PackageBadge>, "variant"> & VariantProps<typeof soulBadgeVariants>
 
-  return <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />
+function Badge({ className, variant = "default", ...props }: BadgeProps) {
+  return <PackageBadge variant={variant} className={cn(soulBadgeVariants({ variant }), className)} {...props} />
 }
 
 export { Badge }
