@@ -33,7 +33,7 @@ describe("Soul index Astro host Hagilight integration", () => {
     const config = await readFile(astroConfigPath, "utf8")
 
     expect(config).toMatch(/import \{ hagilight, hagilightFavicon \} from "@hagicode\/hagilight\/integration"/u)
-    expect(config).toMatch(/integrations:\s*\[react\(\),\s*hagilightFavicon\(\),\s*hagilight\(\)\]/u)
+    expect(config).toMatch(/integrations:\s*\[react\(\),\s*hagilightFavicon\(\),\s*hagilight\(\{ analytics: \{ posthog: \{ enabled: false \} \} \}\)\]/u)
   })
 
   it("does not keep hand-written discovery or icon files that Hagilight generates", () => {
@@ -49,7 +49,7 @@ describe("Soul index Astro host Hagilight integration", () => {
     expect(source).toContain("<SEOHead")
     expect(source).toContain("structuredData={soulStructuredData}")
     expect(source).toContain('import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA"')
-    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} />')
+    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} consent={true} />')
     expect(source).not.toMatch(/rel="icon"|rel="sitemap"|application\/rss\+xml/u)
   })
 

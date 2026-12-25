@@ -8,7 +8,7 @@ import { defineConfig } from "astro/config"
 export default defineConfig({
   site: "https://soul.hagicode.com",
   output: "static",
-  integrations: [react(), hagilightFavicon(), hagilight()],
+  integrations: [react(), hagilightFavicon(), hagilight({ analytics: { posthog: { enabled: false } } })],
   vite: {
     plugins: [tailwindcss()],
     resolve: {

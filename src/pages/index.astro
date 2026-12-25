@@ -1,5 +1,7 @@
 ---
 import GoogleAnalytics from "@hagicode/hagilight-core/GoogleAnalytics"
+import CookieConsent from "@hagicode/hagilight-core/CookieConsent"
+import PostHog from "@hagicode/hagilight-core/PostHog"
 import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA"
 import PromotoBanner from "@hagicode/hagilight-core/PromotoBanner"
 import { resolveFaviconHeadEntry } from "@hagicode/hagilight-core/favicon"
@@ -84,18 +86,20 @@ const soulFooterLinks = {
     />
 
     <!-- Google Analytics 4 -->
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" />
-    <Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} />
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
+    <Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} consent={true} />
   </head>
   <body>
     <SoulApp client:load />
 
     <PromotoBanner locale={initialLocale} />
-    <Footer locale={initialLocale} links={soulFooterLinks} />
+    <Footer consent locale={initialLocale} links={soulFooterLinks} />
+    <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={initialLocale} />
 
     {secondaryLocales.map((locale: AppLocale) => (
       <template data-locale={locale}>
-        <Footer locale={locale} links={soulFooterLinks} />
+        <Footer consent locale={locale} links={soulFooterLinks} />
       </template>
     ))}
 
