@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test"
 
 import { SiteHeader } from "./SiteHeader"
 import { i18n } from "@/i18n/config"
-import { getSiteLinkRel, isFirstPartyHref } from "./site-links"
+import { getSiteLinkRel } from "./site-links"
 
 const newTab = (href: string) => ({ href, openInNewTab: true })
 
@@ -17,7 +17,6 @@ describe("soul first-party link policy", () => {
     "https://github.com/hagicode-org/site/issues",
     "/desktop/history",
   ])("treats %s as first-party and keeps the referring origin", (href) => {
-    expect(isFirstPartyHref(href)).toBe(true)
     expect(getSiteLinkRel(newTab(href))).toBe("noopener")
   })
 
@@ -30,7 +29,6 @@ describe("soul first-party link policy", () => {
     "https://github.com/HagiCode-org-fake/site",
     "//evil.example/hagicode.com",
   ])("treats %s as third-party and strips the referrer", (href) => {
-    expect(isFirstPartyHref(href)).toBe(false)
     expect(getSiteLinkRel(newTab(href))).toBe("noopener noreferrer")
   })
 

@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next"
 import { gaEventAttributes, type GaCategory } from "@hagicode/hagilight-core/analytics-events"
+import { classifyLink, getLinkRel } from "@hagicode/hagilight-core/links"
 
 export type SiteLinkId = string
 
@@ -25,30 +26,6 @@ type SiteLinkDefinition = Omit<SiteLink, "label" | "ariaLabel"> & {
 }
 
 const NEW_TAB_TARGET = "_blank" as const
-const FIRST_PARTY_REL = "noopener" as const
-const THIRD_PARTY_REL = "noopener noreferrer" as const
-// Stand-in origin for relative hrefs: parsing against it makes "/path" same-origin and "//host" a real host.
-const SAME_ORIGIN_BASE = "https://same-origin.invalid"
-
-/**
- * First-party link policy, mirrored from @hagicode/hagilight-core links. Relative and same-origin
- * destinations count as first-party; hosts are compared after parsing, never by substring.
- */
-export function isFirstPartyHref(href: string): boolean {
-  let url: URL
-  try {
-    url = new URL(href, SAME_ORIGIN_BASE)
-  } catch {
-    return false
-  }
-  if (url.origin === SAME_ORIGIN_BASE) return true
-  if (url.protocol !== "https:" && url.protocol !== "http:") return false
-
-  const host = url.hostname.toLowerCase()
-  if (host === "hagicode.com" || host.endsWith(".hagicode.com")) return true
-  return host === "github.com" && url.pathname.split("/")[1]?.toLowerCase() === "hagicode-org"
-}
-
 const soulSiteLinkDefinitions = {
   docs: {
     id: "docs",
@@ -137,5 +114,5 @@ export function getSiteLinkTarget(link: Pick<SiteLink, "openInNewTab">) {
 
 export function getSiteLinkRel(link: Pick<SiteLink, "href" | "openInNewTab">) {
   if (!link.openInNewTab) return undefined
-  return isFirstPartyHref(link.href) ? FIRST_PARTY_REL : THIRD_PARTY_REL
+  return getLinkRel(classifyLink(link.href))
 }
