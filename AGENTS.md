@@ -46,7 +46,8 @@ pnpm run i18n:check    # audit + doctor + generated-resource check + i18n tests
 - Fall back gracefully when remote API calls fail (use local sample cards).
 - Run `pnpm run materials:sync` when upstream docs change to regenerate local reference materials.
 - Never hand-edit `src/i18n/resources/` or `src/data/generated/`; edit YAML sources and regenerate (`pnpm run i18n:generate`, `pnpm run sync:agent-templates`).
-- Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` pinned to the same exact version; footer, promo banner, SEO head, GA and PostHog (injected by the `hagilight()` integration) come from Hagilight, so do not add local duplicates (`pnpm run build` runs `scripts/verify-ga-build.mjs` and fails on duplicate loaders, including a second PostHog init).
+- Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` pinned to the same exact version; footer, promo banner and SEO head come from Hagilight, so do not add local duplicates.
+- Analytics (GA, 51LA, PostHog) load only after the visitor consents. `astro.config.mjs` runs `hagilight()` with PostHog disabled; `src/pages/index.astro` mounts the three loaders with `consent={true}` behind `CookieConsent`. `pnpm run build` runs `scripts/verify-ga-build.mjs`, which fails when a loader is in the page before consent, or when the GA consent descriptor or the PostHog init is not there exactly once.
 - Production deploys via `.github/workflows/soul-deploy-gh-pages.yml` (`gh-pages` branch with `esa.jsonc` + `dist/`). The published `esa.jsonc` is `.github/gh-pages/esa.jsonc`, which the workflow copies into the payload; the root `esa.jsonc` is not part of the deployed payload.
 
 ## PostHog Site Events
