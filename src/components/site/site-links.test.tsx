@@ -21,7 +21,7 @@ describe("soul first-party link policy", () => {
   })
 
   it.each([
-    "https://discord.gg/qY662sJK",
+    "https://discord.gg/b5kDHUcUZY",
     "https://qm.qq.com/q/Fwb0o094kw",
     "https://hagicode.com.evil.example/",
     "https://nothagicode.com/",
@@ -43,6 +43,6 @@ describe("soul first-party link policy", () => {
 
     expect(relOf("https://docs.hagicode.com/")).toBe("noopener")
     expect(relOf("https://hagicode.com")).toBe("noopener")
-    expect(relOf("https://discord.gg/qY662sJK")).toBe("noopener noreferrer")
+    expect(relOf("https://discord.gg/b5kDHUcUZY")).toBe("noopener noreferrer")
   })
 })

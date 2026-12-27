@@ -54,7 +54,7 @@ const soulSiteLinkDefinitions = {
   discord: {
     id: "discord",
     labelKey: "site.links.discord.label",
-    href: "https://discord.gg/qY662sJK",
+    href: "https://discord.gg/b5kDHUcUZY",
     ariaLabelKey: "site.links.discord.ariaLabel",
     external: true,
     openInNewTab: true,

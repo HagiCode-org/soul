@@ -48,7 +48,7 @@ describe("SiteHeader click tracking", () => {
   it("reports a community destination in the community category", () => {
     const { container } = render(<SiteHeader theme="light" onToggleTheme={() => undefined} />)
 
-    fireEvent.click(headerLink(container, "https://discord.gg/qY662sJK"))
+    fireEvent.click(headerLink(container, "https://discord.gg/b5kDHUcUZY"))
 
     expect(currentGtag()).toHaveBeenCalledWith(
       "event",
