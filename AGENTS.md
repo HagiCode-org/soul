@@ -74,7 +74,7 @@ Site-level events are sent through `src/lib/posthog-events.ts` (`captureSiteEven
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
-- `overrides` in `pnpm-workspace.yaml` pins patched transitive versions for security advisories (cross-spawn, cookie, proxy-addr, vite). Keep these entries when upgrading dependencies, and read the comments in the file before removing one.
+- `overrides` in `pnpm-workspace.yaml` pins patched transitive versions for security advisories (cross-spawn, cookie, proxy-addr, vite, websocket-driver). Keep these entries when upgrading dependencies, and read the comments in the file before removing one.
 - `minimumReleaseAgeExclude` exempts only `@hagicode/*` from pnpm 12's default one-day minimum release age, so a newly published version of any other package can fail `pnpm install` until it is a day old.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
