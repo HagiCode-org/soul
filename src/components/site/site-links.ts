@@ -1,3 +1,4 @@
+import { DISCORD_INVITE_URL, QQ_GROUPS } from '@hagicode/hagilight-core/qq-group';
 import type { TFunction } from "i18next"
 import { gaEventAttributes, type GaCategory } from "@hagicode/hagilight-core/analytics-events"
 import { classifyLink, getLinkRel } from "@hagicode/hagilight-core/links"
@@ -54,7 +55,7 @@ const soulSiteLinkDefinitions = {
   discord: {
     id: "discord",
     labelKey: "site.links.discord.label",
-    href: "https://discord.gg/b5kDHUcUZY",
+    href: DISCORD_INVITE_URL,
     ariaLabelKey: "site.links.discord.ariaLabel",
     external: true,
     openInNewTab: true,
@@ -62,7 +63,7 @@ const soulSiteLinkDefinitions = {
   qqGroup: {
     id: "qq-group",
     labelKey: "site.links.qqGroup.label",
-    href: "https://qm.qq.com/q/Fwb0o094kw",
+    href: QQ_GROUPS.main.joinUrl,
     ariaLabelKey: "site.links.qqGroup.ariaLabel",
     external: true,
     openInNewTab: true,
