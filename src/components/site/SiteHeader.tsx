@@ -1,5 +1,6 @@
 import { MoonStar, SunMedium } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { resolveHeader } from "@hagicode/hagilight-core/header"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -17,6 +18,10 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
   const { i18n, t } = useTranslation()
   const headerNavigationLinks = getHeaderNavigationLinks(t)
   const activeLocale = normalizeLocale(i18n.resolvedLanguage ?? i18n.language)
+  const shared = resolveHeader(activeLocale, {
+    links: { siteId: "soul" },
+    languages: SUPPORTED_LOCALES.map((locale) => ({ lang: locale, label: LOCALE_LABELS[locale] })),
+  })
 
   return (
     <header className="site-header" role="banner" aria-label={t("site.header.ariaLabel")}>
@@ -56,6 +61,13 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
           </nav>
         </div>
 
+        <div className="site-header-nav flex flex-wrap justify-start gap-2 lg:justify-end">
+          {[...shared.actions, ...(shared.github ? [shared.github] : [])].map((link) => (
+            <a key={link.id} className="site-link-chip" href={link.href} target={link.target} rel={link.rel} {...link.analytics}>
+              {link.label}
+            </a>
+          ))}
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <div data-locale-switcher="true" className="site-surface-soft inline-flex items-center rounded-full px-3 py-1.5">
             <select
@@ -65,9 +77,9 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
               className="site-locale-select min-w-[12rem] text-sm text-foreground outline-none"
               onChange={(event) => void changeLocale(event.target.value as (typeof SUPPORTED_LOCALES)[number])}
             >
-              {SUPPORTED_LOCALES.map((locale) => (
-                <option key={locale} value={locale}>
-                  {LOCALE_LABELS[locale]}
+              {shared.languages.map(({ lang, label }) => (
+                <option key={lang} value={lang}>
+                  {label}
                 </option>
               ))}
             </select>
