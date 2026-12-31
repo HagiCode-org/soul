@@ -1,38 +1,26 @@
 import { useEffect, useState } from "react"
+import { applyTheme, readThemeMode, resolveTheme, setThemeMode } from "@hagicode/hagilight-core/theme"
 
 export type ThemeMode = "light" | "dark"
-const THEME_STORAGE_KEY = "hagisoul-theme"
-
-function isThemeMode(value: string | null): value is ThemeMode {
-  return value === "light" || value === "dark"
-}
+const THEME_OPTIONS = { storageKey: "hagisoul-theme", defaultMode: "system" as const }
 
 function getPreferredTheme(): ThemeMode {
-  if (typeof window === "undefined") {
-    return "light"
-  }
-
-  const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
-  if (isThemeMode(storedTheme)) {
-    return storedTheme
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+  return typeof window === "undefined" ? "light" : resolveTheme(readThemeMode(THEME_OPTIONS) ?? "system")
 }
 
 export function useThemeMode() {
   const [theme, setTheme] = useState<ThemeMode>(() => getPreferredTheme())
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark")
-    document.documentElement.dataset.theme = theme
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    applyTheme(theme)
   }, [theme])
 
   return {
     theme,
     toggleTheme: () => {
-      setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))
+      const next: ThemeMode = theme === "dark" ? "light" : "dark"
+      setThemeMode(next, THEME_OPTIONS)
+      setTheme(next)
     },
   }
 }
