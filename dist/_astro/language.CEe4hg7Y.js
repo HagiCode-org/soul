@@ -1,0 +1,1 @@
+var e=`hagilight:languagechange`;function t(t,n){if(n)try{localStorage.setItem(n,t)}catch{}document.dispatchEvent(new CustomEvent(e,{detail:{lang:t}}))}export{t as n,e as t};
