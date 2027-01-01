@@ -9,12 +9,28 @@ import { resolveFaviconHeadEntry } from "@hagicode/hagilight-core/favicon"
 import sharedFaviconUrl from "@hagicode/hagilight-core/favicon.ico"
 import SEOHead from "@hagicode/hagilight/SEOHead"
 import Footer from "@hagicode/hagilight/Footer"
+import Header from "@hagicode/hagilight/Header"
 import SoulApp from "@/components/SoulApp"
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type AppLocale } from "@/i18n/locales"
+import { resources } from "@/i18n/config"
+import { DISCORD_INVITE_URL } from "@hagicode/hagilight-core/qq-group"
+import { DEFAULT_LOCALE, LOCALE_LABELS, SUPPORTED_LOCALES, type AppLocale } from "@/i18n/locales"
 import "@/index.css"
 
 const initialLocale = DEFAULT_LOCALE
 const secondaryLocales = SUPPORTED_LOCALES.filter((locale) => locale !== initialLocale)
+
+const headerNav = (
+  [
+    ["docs", "https://docs.hagicode.com/"],
+    ["website", "https://hagicode.com"],
+    ["discord", DISCORD_INVITE_URL],
+  ] as const
+).map(([id, href]) => ({
+  id,
+  href,
+  label: Object.fromEntries(SUPPORTED_LOCALES.map((locale) => [locale, resources[locale].translation.site.links[id].label])),
+}))
+const headerLanguages = SUPPORTED_LOCALES.map((locale) => ({ lang: locale, label: LOCALE_LABELS[locale] }))
 
 const soulSiteId = "soul-builder"
 const soulSiteUrl = "https://soul.hagicode.com"
@@ -92,6 +108,15 @@ const soulFooterLinks = {
     <Analytics51LA siteId={import.meta.env.VITE_51LA_ID || DEFAULT_FIFTY_ONE_LA_ID} consent={true} />
   </head>
   <body>
+    <Header
+      locale={initialLocale}
+      brand={{ name: "HagiSoul", logo: "/logo.png", href: "/" }}
+      nav={headerNav}
+      languages={headerLanguages}
+      links={{ siteId: "soul" }}
+      themeToggle={{ storageKey: "hagisoul-theme", defaultMode: "system" }}
+      class="soul-header"
+    />
     <SoulApp client:load />
 
     <PromotoBanner locale={initialLocale} />

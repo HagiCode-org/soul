@@ -10,14 +10,8 @@ import { SiteHeader } from "@/components/site/SiteHeader"
 import type { HomeEditorSlotId } from "@/hooks/use-home-editor-state"
 import { useHomeEditorState } from "@/hooks/use-home-editor-state"
 import { useSoulBuilder } from "@/hooks/use-soul-builder"
-import type { ThemeMode } from "@/hooks/use-theme-mode"
 
-type HomePageProps = {
-  theme: ThemeMode
-  onToggleTheme: () => void
-}
-
-export function HomePage({ theme, onToggleTheme }: HomePageProps) {
+export function HomePage() {
   const { t } = useTranslation()
   const builder = useSoulBuilder()
 
@@ -113,7 +107,7 @@ export function HomePage({ theme, onToggleTheme }: HomePageProps) {
     <main className="site-shell relative min-h-screen overflow-x-clip px-4 py-5 sm:px-6 lg:px-8">
       <div className="site-shell-frame relative mx-auto flex min-h-[calc(100vh-2.5rem)] w-full max-w-[1760px] flex-col gap-5 sm:gap-6">
         <div className="site-panel site-panel-editor">
-          <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
+          <SiteHeader />
 
           <section className="site-workbench-section" aria-label={t("home.workbenchAriaLabel")}>
             <HomeEditorShell

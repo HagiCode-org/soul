@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
 
 import App from "@/App"
-import { initializeI18n } from "@/i18n/config"
+import { changeLocale, initializeI18n } from "@/i18n/config"
+import { isSupportedLocale } from "@/i18n/locales"
+import { LANGUAGE_EVENT } from "@hagicode/hagilight-core/language"
 
 /**
  * Astro React island that hydrates the existing Soul SPA. i18n bootstrap, previously run from
@@ -25,6 +27,16 @@ export default function SoulApp() {
     return () => {
       cancelled = true
     }
+  }, [])
+
+  // The shared header is outside this island; it announces the language a reader picks.
+  useEffect(() => {
+    const onLanguage = (event: Event) => {
+      const { lang } = (event as CustomEvent<{ lang: string }>).detail
+      if (isSupportedLocale(lang)) void changeLocale(lang)
+    }
+    document.addEventListener(LANGUAGE_EVENT, onLanguage)
+    return () => document.removeEventListener(LANGUAGE_EVENT, onLanguage)
   }, [])
 
   if (!ready) {

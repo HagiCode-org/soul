@@ -13,7 +13,7 @@ import { ruRUResources } from "@/i18n/resources/ru-RU"
 import { zhHantResources } from "@/i18n/resources/zh-Hant"
 import { zhCNResources } from "@/i18n/resources/zh-CN"
 
-const resources = {
+export const resources = {
   "zh-CN": {
     translation: zhCNResources,
   },

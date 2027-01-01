@@ -243,11 +243,11 @@ importers:
         specifier: ^0.3.4
         version: 0.3.4
       '@hagicode/hagilight':
-        specifier: 0.39.0
-        version: 0.39.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
+        specifier: 0.40.2
+        version: 0.40.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
       '@hagicode/hagilight-core':
-        specifier: 0.39.0
-        version: 0.39.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
+        specifier: 0.40.2
+        version: 0.40.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
       '@testing-library/jest-dom':
         specifier: ^6.9.1
         version: 6.9.1
@@ -714,8 +714,8 @@ packages:
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@hagicode/hagilight-core@0.39.0':
-    resolution: {integrity: sha512-oPma2BX/mlLAfM1xnbT3MxCBVtEL1UvXaM3YUBtr520MoZJSwID1n0TsEudcok/4FFz1/eXWdQTyGD/1L29bPA==}
+  '@hagicode/hagilight-core@0.40.2':
+    resolution: {integrity: sha512-O9CuRul8787bxbHP5NJuwF4LdbBVIE/trUgGouoPodqhSb9muw8kweNYw/SYWdZ63nb14/j7gdMdDGYb8nUyLA==}
     peerDependencies:
       astro: '>=7'
       vite: '>=7'
@@ -725,8 +725,8 @@ packages:
       vite:
         optional: true
 
-  '@hagicode/hagilight@0.39.0':
-    resolution: {integrity: sha512-aaMzhDHlhQab5FPvmB54SFxiIRadkfV5SDTPVJV45JqNflst/iA6/4/Q4ITxwLcqp7mkMhEWJD3dRkZMTUuqxw==}
+  '@hagicode/hagilight@0.40.2':
+    resolution: {integrity: sha512-Wbwl9O3xnwSTFbwi+DqQeWfMUUgjJECIALecaXx/TDZtgr9xa82TY91NqsdPckol1gHFf6aVLWfWIexQPm+Zcg==}
     peerDependencies:
       astro: '>=7'
 
@@ -5413,17 +5413,17 @@ snapshots:
       commander: 14.0.3
       js-yaml: 4.3.2
 
-  '@hagicode/hagilight-core@0.39.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))':
+  '@hagicode/hagilight-core@0.40.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
       '@astrojs/rss': 4.0.19
     optionalDependencies:
       astro: 7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1)
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1)'
 
-  '@hagicode/hagilight@0.39.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))':
+  '@hagicode/hagilight@0.40.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
       '@astrojs/sitemap': 3.7.4
-      '@hagicode/hagilight-core': 0.39.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
+      '@hagicode/hagilight-core': 0.40.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(astro@7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))
       astro: 7.3.8(@types/node@24.12.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1)
     transitivePeerDependencies:
       - vite
